@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import AlbumClose from '#lib/components/public/home/album-close.svelte';
+	import ContactClose from '#lib/components/public/home/contact-close.svelte';
 	import JourneySheet from '#lib/components/public/home/journey-sheet.svelte';
 	import PostmarkedQuotes from '#lib/components/public/home/postmarked-quotes.svelte';
 	import ServiceHero from '#lib/components/public/home/service-hero.svelte';
@@ -56,8 +56,7 @@
 <UpcomingTrips trips={data.trips} total={data.tripCount} currency={data.currency} />
 <JourneySheet packages={data.journeys} currency={data.currency} />
 <PostmarkedQuotes testimonials={data.testimonials} />
-<AlbumClose
-	photos={data.albumPhotos}
+<ContactClose
 	whatsappNumber={data.site.whatsappNumber}
 	email={data.site.email}
 	address={data.site.address}
