@@ -7,7 +7,9 @@
 	import { Input } from '#lib/components/ui/input/index.js';
 	import * as Select from '#lib/components/ui/select/index.js';
 	import * as Table from '#lib/components/ui/table/index.js';
-	import { formatDate, formatDuration, formatMoney } from '#lib/format.js';
+	import TripStateBadge from '#lib/components/admin/bookings/trip-state-badge.svelte';
+	import { formatDate, formatDateOnly, formatDuration, formatMoney } from '#lib/format.js';
+	import TicketIcon from '@lucide/svelte/icons/ticket';
 	import PlusIcon from '@lucide/svelte/icons/plus';
 	import StarIcon from '@lucide/svelte/icons/star';
 	import type { PageProps } from './$types';
@@ -32,7 +34,7 @@
 	const serviceLabel = $derived(data.services.find((s) => s.id === serviceId)?.name ?? 'All services');
 </script>
 
-<PageHeader title="Tour packages" description="Packages with pricing, highlights and galleries.">
+<PageHeader title="Tour packages" description="Packages with pricing, highlights and galleries. Packages with a departure date are scheduled trips that take bookings.">
 	{#snippet actions()}
 		<Button href="/dashboard/packages/new">
 			<PlusIcon data-icon="inline-start" />
@@ -95,6 +97,14 @@
 							</a>
 							{#if pkg.featured}<StarIcon class="ml-1 inline size-3.5 fill-amber-400 text-amber-400" aria-label="Featured" />{/if}
 							<div class="text-muted-foreground text-xs">{formatDuration(pkg.durationDays, pkg.durationNights)}</div>
+							{#if pkg.startDate}
+								<div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+									<span class="inline-flex items-center gap-1 font-medium">
+										<TicketIcon class="size-3.5" aria-hidden="true" />Trip · {formatDateOnly(pkg.startDate)}
+									</span>
+									<TripStateBadge startDate={pkg.startDate} bookingsCloseAt={pkg.bookingsCloseAt} />
+								</div>
+							{/if}
 						</Table.Cell>
 						<Table.Cell>
 							<div class="flex flex-wrap gap-1">

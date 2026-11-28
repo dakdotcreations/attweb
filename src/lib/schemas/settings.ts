@@ -22,6 +22,7 @@ export const settingsSchema = z.object({
 	email: optionalEmail('Email'),
 	inquiryEmail: optionalEmail('Inquiry email'),
 	phone: nullableText(40, 'Phone'),
+	phone2: nullableText(40, 'Second phone'),
 	whatsappNumber: z
 		.string()
 		.transform((v) => v.replace(/[\s()-]/g, '') || null)

@@ -1,4 +1,5 @@
 import AirlinesIcon from '@lucide/svelte/icons/plane';
+import BookingsIcon from '@lucide/svelte/icons/ticket';
 import BlogIcon from '@lucide/svelte/icons/newspaper';
 import DashboardIcon from '@lucide/svelte/icons/layout-dashboard';
 import InboxIcon from '@lucide/svelte/icons/inbox';
@@ -31,7 +32,8 @@ export const NAV_GROUPS: NavGroup[] = [
 		label: 'Overview',
 		items: [
 			{ title: 'Dashboard', href: '/dashboard', icon: DashboardIcon },
-			{ title: 'Inquiries', href: '/dashboard/inquiries', icon: InboxIcon, roles: ['ADMIN'] }
+			{ title: 'Inquiries', href: '/dashboard/inquiries', icon: InboxIcon, roles: ['ADMIN'] },
+			{ title: 'Bookings', href: '/dashboard/bookings', icon: BookingsIcon, roles: ['ADMIN'] }
 		]
 	},
 	{

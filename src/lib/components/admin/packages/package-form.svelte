@@ -20,6 +20,12 @@
 	import type { PublishStatus } from '#lib/schemas/common.js';
 	import type { PackageInput, PackagePriceInput } from '#lib/schemas/packages.js';
 	import PriceTiersField from './price-tiers-field.svelte';
+	import TripStateBadge from '#lib/components/admin/bookings/trip-state-badge.svelte';
+	import { lastBookingDay, tripEndDate } from '#lib/bookings.js';
+	import { formatDateOnly, toDateInputValue } from '#lib/format.js';
+	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
+	import CalendarXIcon from '@lucide/svelte/icons/calendar-x';
+	import TicketIcon from '@lucide/svelte/icons/ticket';
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
 	import MoonIcon from '@lucide/svelte/icons/moon';
@@ -36,6 +42,8 @@
 		durationDays: number;
 		durationNights: number | null;
 		location: string | null;
+		startDate: Date | null;
+		bookingsCloseAt: Date | null;
 		featured: boolean;
 		status: PublishStatus;
 		sortOrder: number;
@@ -50,10 +58,21 @@
 		gallery: MediaRef[];
 	};
 
+	type Totals = Record<'PENDING' | 'CONFIRMED' | 'CANCELLED', { bookings: number; travellers: number }>;
+
 	let {
 		pkg,
-		services
-	}: { pkg: Pkg | null; services: { id: string; name: string; status: PublishStatus }[] } = $props();
+		services,
+		bookingTotals = null,
+		canViewBookings = false
+	}: {
+		pkg: Pkg | null;
+		services: { id: string; name: string; status: PublishStatus }[];
+		/** Bookings on this trip so far (existing packages only) */
+		bookingTotals?: Totals | null;
+		/** Bookings are ADMIN-only; editors see the counts without the link */
+		canViewBookings?: boolean;
+	} = $props();
 
 	// svelte-ignore state_referenced_locally
 	const p = pkg;
@@ -65,6 +84,8 @@
 		durationDays: p?.durationDays ?? 1,
 		durationNights: p?.durationNights ?? null,
 		location: p?.location ?? '',
+		startDate: toDateInputValue(p?.startDate),
+		bookingsCloseAt: toDateInputValue(p?.bookingsCloseAt),
 		featured: p?.featured ?? false,
 		status: p?.status ?? ('DRAFT' as PublishStatus),
 		sortOrder: p?.sortOrder ?? 0,
@@ -84,9 +105,18 @@
 		gallery: p?.gallery ?? []
 	});
 
+	// A package with a departure date is a scheduled trip: its page takes bookings, not inquiries.
+	let scheduled = $state(!!p?.startDate);
+
 	const form = new JsonForm<PackageInput>(() => {
-		const { coverImage, gallery, ...rest } = values;
-		return { ...rest, coverImageId: coverImage?.id ?? null, galleryIds: gallery.map((g) => g.id) };
+		const { coverImage, gallery, startDate, bookingsCloseAt, ...rest } = values;
+		return {
+			...rest,
+			startDate: scheduled ? startDate : '',
+			bookingsCloseAt: scheduled ? bookingsCloseAt : '',
+			coverImageId: coverImage?.id ?? null,
+			galleryIds: gallery.map((g) => g.id)
+		};
 	});
 	const errors = $derived(form.errors);
 
@@ -99,6 +129,24 @@
 		}
 		return out;
 	}
+
+	const schedule = $derived({
+		startDate: values.startDate ? `${values.startDate}T00:00:00Z` : null,
+		bookingsCloseAt: values.bookingsCloseAt ? `${values.bookingsCloseAt}T00:00:00Z` : null
+	});
+	const lastDay = $derived(lastBookingDay(schedule));
+	const returnDate = $derived(
+		schedule.startDate && values.durationDays > 1 ? tripEndDate(schedule.startDate, values.durationDays) : null
+	);
+	const activeTotals = $derived(
+		bookingTotals
+			? {
+					bookings: bookingTotals.PENDING.bookings + bookingTotals.CONFIRMED.bookings,
+					confirmed: bookingTotals.CONFIRMED.travellers,
+					pending: bookingTotals.PENDING.travellers
+				}
+			: null
+	);
 
 	function toggleService(id: string, checked: boolean) {
 		values.serviceIds = checked
@@ -236,6 +284,67 @@
 				<Field.Label for="featured" class="font-normal">Feature on homepage</Field.Label>
 			</Field.Field>
 		</PublishFields>
+
+		<Card.Root class={scheduled ? 'ring-primary/40 ring-2' : undefined}>
+			<Card.Header>
+				<Card.Title class="flex items-center gap-2">
+					<TicketIcon class="size-4" />Scheduled trip
+					{#if scheduled}<TripStateBadge startDate={schedule.startDate} bookingsCloseAt={schedule.bookingsCloseAt} />{/if}
+				</Card.Title>
+				<Card.Description>
+					A trip on a set date. Its page shows a booking form (email required, for trip updates) instead of the inquiry form.
+				</Card.Description>
+			</Card.Header>
+			<Card.Content>
+				<Field.Group>
+					<Field.Field orientation="horizontal">
+						<Switch id="scheduled" bind:checked={scheduled} />
+						<Field.Label for="scheduled" class="font-normal">Takes bookings for a set date</Field.Label>
+					</Field.Field>
+					{#if scheduled}
+						<Field.Field data-invalid={errors.startDate ? true : undefined}>
+							<Field.Label for="startDate"><CalendarDaysIcon />Departure date</Field.Label>
+							<Input id="startDate" type="date" bind:value={values.startDate} aria-invalid={errors.startDate ? true : undefined} />
+							{#if returnDate}<Field.Description>Returns {formatDateOnly(returnDate)} ({values.durationDays} days).</Field.Description>{/if}
+							{#if errors.startDate}<Field.Error>{errors.startDate}</Field.Error>{/if}
+						</Field.Field>
+						<Field.Field data-invalid={errors.bookingsCloseAt ? true : undefined}>
+							<Field.Label for="bookingsCloseAt"><CalendarXIcon />Bookings close on</Field.Label>
+							<Input
+								id="bookingsCloseAt"
+								type="date"
+								max={values.startDate || undefined}
+								bind:value={values.bookingsCloseAt}
+								aria-invalid={errors.bookingsCloseAt ? true : undefined}
+							/>
+							<Field.Description>
+								{#if lastDay}
+									Last day to book: <strong>{formatDateOnly(lastDay)}</strong>.
+								{/if}
+								Optional: leave empty to take bookings until departure, or set today to close them now.
+							</Field.Description>
+							{#if errors.bookingsCloseAt}<Field.Error>{errors.bookingsCloseAt}</Field.Error>{/if}
+						</Field.Field>
+					{/if}
+					{#if activeTotals && (scheduled || activeTotals.bookings)}
+						<div class="bg-muted/60 rounded-lg p-3 text-sm">
+							<p class="font-medium">
+								{activeTotals.bookings} booking{activeTotals.bookings === 1 ? '' : 's'}
+							</p>
+							<p class="text-muted-foreground text-xs">
+								{activeTotals.confirmed} travellers confirmed · {activeTotals.pending} pending
+							</p>
+							{#if canViewBookings && pkg}
+								<a href="/dashboard/bookings?trip={pkg.id}" class="mt-1 inline-block text-xs font-medium underline underline-offset-4">View bookings</a>
+							{/if}
+							{#if !scheduled && activeTotals.bookings}
+								<p class="text-muted-foreground mt-2 text-xs">Turning this off brings back the inquiry form. Existing bookings are kept.</p>
+							{/if}
+						</div>
+					{/if}
+				</Field.Group>
+			</Card.Content>
+		</Card.Root>
 
 		<Card.Root>
 			<Card.Header><Card.Title>Cover image</Card.Title></Card.Header>

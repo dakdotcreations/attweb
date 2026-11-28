@@ -1,3 +1,4 @@
+import { todayDateOnly } from '#lib/bookings.js';
 import type { PackageData } from '#lib/schemas/packages.js';
 import { db } from '../db.js';
 import type { Prisma } from '../generated/prisma/client.js';
@@ -21,6 +22,8 @@ export async function listPackages(params: { serviceId?: string; q?: string } = 
 			featured: true,
 			durationDays: true,
 			durationNights: true,
+			startDate: true,
+			bookingsCloseAt: true,
 			updatedAt: true,
 			coverImage: { select: mediaRefSelect },
 			services: { select: { service: { select: { id: true, name: true } } } },
@@ -111,10 +114,15 @@ export function listPackageOptions() {
 	});
 }
 
+/** Public listings skip scheduled trips that have departed (their pages stay reachable). */
+const notDeparted = (): Prisma.TourPackageWhereInput => ({
+	OR: [{ startDate: null }, { startDate: { gt: todayDateOnly() } }]
+});
+
 /** Published, featured packages with a cover image, for the homepage hero (max 5). */
 export async function listFeaturedPackages(take = 5) {
 	const packages = await db.tourPackage.findMany({
-		where: { status: 'PUBLISHED', featured: true, coverImageId: { not: null } },
+		where: { status: 'PUBLISHED', featured: true, coverImageId: { not: null }, ...notDeparted() },
 		orderBy: [{ sortOrder: 'asc' }, { updatedAt: 'desc' }],
 		take,
 		select: {
@@ -125,6 +133,8 @@ export async function listFeaturedPackages(take = 5) {
 			durationDays: true,
 			durationNights: true,
 			location: true,
+			startDate: true,
+			bookingsCloseAt: true,
 			coverImage: { select: { url: true, alt: true, width: true, height: true } },
 			prices: {
 				orderBy: [{ isFromPrice: 'desc' }, { sortOrder: 'asc' }],
@@ -141,13 +151,28 @@ export async function listFeaturedPackages(take = 5) {
 }
 
 /** Published packages as cards (homepage, tour listings). Featured first, then display order. */
-export async function listPublishedPackages(params: { take?: number; serviceSlug?: string } = {}) {
+export async function listPublishedPackages(
+	params: {
+		take?: number;
+		serviceSlug?: string;
+		/** trips: upcoming scheduled trips only, soonest first. regular: packages without a date. */
+		schedule?: 'trips' | 'regular';
+	} = {}
+) {
+	const trips = params.schedule === 'trips';
 	const packages = await db.tourPackage.findMany({
 		where: {
 			status: 'PUBLISHED',
+			...(trips
+				? { startDate: { gt: todayDateOnly() } }
+				: params.schedule === 'regular'
+					? { startDate: null }
+					: notDeparted()),
 			...(params.serviceSlug ? { services: { some: { service: { slug: params.serviceSlug, status: 'PUBLISHED' } } } } : {})
 		},
-		orderBy: [{ featured: 'desc' }, { sortOrder: 'asc' }, { title: 'asc' }],
+		orderBy: trips
+			? [{ startDate: 'asc' }, { sortOrder: 'asc' }]
+			: [{ featured: 'desc' }, { sortOrder: 'asc' }, { title: 'asc' }],
 		take: params.take,
 		select: {
 			id: true,
@@ -157,6 +182,8 @@ export async function listPublishedPackages(params: { take?: number; serviceSlug
 			durationDays: true,
 			durationNights: true,
 			location: true,
+			startDate: true,
+			bookingsCloseAt: true,
 			coverImage: { select: { url: true, thumbUrl: true, alt: true } },
 			services: {
 				where: { service: { status: 'PUBLISHED' } },
@@ -191,6 +218,8 @@ export async function getPublicPackage(slug: string) {
 			durationDays: true,
 			durationNights: true,
 			location: true,
+			startDate: true,
+			bookingsCloseAt: true,
 			seoTitle: true,
 			seoDescription: true,
 			updatedAt: true,
@@ -226,6 +255,11 @@ export async function getPublicPackage(slug: string) {
 		gallery: pkg.gallery.map((g) => g.media),
 		fromPrice
 	};
+}
+
+/** How many upcoming scheduled trips are published (homepage "show all"). */
+export function countUpcomingTrips() {
+	return db.tourPackage.count({ where: { status: 'PUBLISHED', startDate: { gt: todayDateOnly() } } });
 }
 
 /** Other published packages sharing a service with this one (falls back to any). */

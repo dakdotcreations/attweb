@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Seo from '#lib/components/public/seo.svelte';
 	import { page } from '$app/state';
+	import BookingForm from '#lib/components/public/booking-form.svelte';
 	import InquiryForm from '#lib/components/public/inquiry-form.svelte';
 	import PackageCard from '#lib/components/public/package-card.svelte';
 	import PhotoGallery from '#lib/components/public/photo-gallery.svelte';
@@ -8,7 +9,9 @@
 	import PriceTag from '#lib/components/public/price-tag.svelte';
 	import { reveal } from '#lib/components/public/reveal.js';
 	import WhatsAppButton from '#lib/components/public/whatsapp-button.svelte';
-	import { formatDuration, formatMoney } from '#lib/format.js';
+	import { lastBookingDay, tripEndDate, tripState } from '#lib/bookings.js';
+	import { formatDateOnly, formatDuration, formatMoney } from '#lib/format.js';
+	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
 	import { useGsap } from '#lib/hooks/UseGsap.svelte.js';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import CheckIcon from '@lucide/svelte/icons/check';
@@ -17,12 +20,25 @@
 	import XIcon from '@lucide/svelte/icons/x';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 
 	const pkg = $derived(data.pkg);
 	const currency = $derived(data.currency);
 	const duration = $derived(formatDuration(pkg.durationDays, pkg.durationNights));
-	const whatsappMessage = $derived(`Hi Altura, I'm interested in "${pkg.title}". Could you share more details?`);
+	// A package with a start date is a scheduled trip: book a place instead of inquiring.
+	const tripStatus = $derived(tripState(pkg));
+	const departs = $derived(pkg.startDate ? formatDateOnly(pkg.startDate) : null);
+	const returns = $derived(pkg.startDate && pkg.durationDays > 1 ? formatDateOnly(tripEndDate(pkg.startDate, pkg.durationDays)) : null);
+	const lastDay = $derived(tripStatus === 'OPEN' ? formatDateOnly(lastBookingDay(pkg)) : null);
+	const cta = $derived(tripStatus === 'OPEN' ? 'Book now' : tripStatus ? 'Ask about the next date' : 'Inquire now');
+	const whatsappMessage = $derived(
+		departs
+			? `Hi Altura, I'm interested in "${pkg.title}" departing ${departs}.`
+			: `Hi Altura, I'm interested in "${pkg.title}". Could you share more details?`
+	);
+	const bookingOptions = $derived(
+		pkg.prices.map((p) => ({ id: p.id, label: p.label, price: amount(p).main }))
+	);
 	const metaTitle = $derived(pkg.seoTitle || `${pkg.title} | ${data.site.companyName}`);
 	const metaDescription = $derived(pkg.seoDescription || pkg.summary);
 
@@ -44,6 +60,7 @@
 			image: pkg.coverImage?.url,
 			url: page.url.href,
 			touristType: pkg.services.map((s) => s.name),
+			...(pkg.startDate ? { startDate: pkg.startDate.toISOString().slice(0, 10) } : {}),
 			provider: { '@type': 'TravelAgency', name: data.site.companyName },
 			offers: pkg.prices
 				.flatMap((p) => [
@@ -122,6 +139,7 @@
 			{pkg.title}
 		</h1>
 		<p data-reveal class="text-paper/90 mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+			{#if departs}<span class="inline-flex items-center gap-1.5"><CalendarDaysIcon class="text-gold-400 size-4" />{departs}{#if returns} – {returns}{/if}</span>{/if}
 			<span class="inline-flex items-center gap-1.5"><ClockIcon class="text-gold-400 size-4" />{duration}</span>
 			{#if pkg.location}<span class="inline-flex items-center gap-1.5"><MapPinIcon class="text-gold-400 size-4" />{pkg.location}</span>{/if}
 		</p>
@@ -223,7 +241,9 @@
 						</tbody>
 					</table>
 				</div>
-				<p class="text-ink/60 mt-3 text-sm">Prices can be tailored to your dates, group size and choice of lodges. Ask us for a quote.</p>
+				<p class="text-ink/60 mt-3 text-sm">
+					{tripStatus ? 'Prices are per the option you choose when booking. We confirm the final amount with you by email.' : 'Prices can be tailored to your dates, group size and choice of lodges. Ask us for a quote.'}
+				</p>
 			</section>
 		{/if}
 
@@ -244,16 +264,57 @@
 		{/if}
 
 		<section id="inquire" aria-labelledby="inquire-title" class="scroll-mt-28">
-			<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">Inquire about this journey</h2>
-			<p class="text-ink/70 mt-3">Send us your dates and group size and we'll get back to you with availability and a tailored quote.</p>
-			<div class="mt-8">
-				<InquiryForm
-					packageId={pkg.id}
-					about={pkg.title}
-					whatsappNumber={data.site.whatsappNumber}
-					messagePlaceholder="Your preferred dates, who's travelling, the kind of lodges you like, any questions…"
-				/>
-			</div>
+			{#if tripStatus === 'OPEN'}
+				<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">Book your place</h2>
+				<p class="text-ink/70 mt-3">This trip departs on {departs}. Reserve your place now and we'll confirm it by email.</p>
+				<div class="mt-8">
+					<BookingForm
+						tripTitle={pkg.title}
+						departs={departs!}
+						{lastDay}
+						options={bookingOptions}
+						whatsappNumber={data.site.whatsappNumber}
+						initial={form && 'values' in form ? form.values : {}}
+						initialErrors={form && 'errors' in form ? form.errors : {}}
+						initialMessage={form && 'message' in form ? form.message : null}
+						initialReference={form && 'booked' in form ? form.reference : null}
+					/>
+				</div>
+			{:else if tripStatus}
+				<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">
+					{tripStatus === 'DEPARTED' ? 'This trip has departed' : 'Bookings are closed'}
+				</h2>
+				<div class="mt-8 rounded-md bg-white p-7 ring-1 ring-forest-950/10">
+					<p class="text-ink/80">
+						{tripStatus === 'DEPARTED'
+							? `${pkg.title} departed on ${departs}.`
+							: `Bookings for ${pkg.title} (${departs}) have closed.`}
+						Tell us you're interested and we'll let you know about the next date.
+					</p>
+					<div class="mt-6">
+						<WhatsAppButton number={data.site.whatsappNumber} message={whatsappMessage} label="Ask on WhatsApp" />
+					</div>
+				</div>
+				<div class="mt-8">
+					<InquiryForm
+						packageId={pkg.id}
+						about={pkg.title}
+						whatsappNumber={data.site.whatsappNumber}
+						messagePlaceholder="Which dates would suit you, who's travelling, any questions…"
+					/>
+				</div>
+			{:else}
+				<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">Inquire about this journey</h2>
+				<p class="text-ink/70 mt-3">Send us your dates and group size and we'll get back to you with availability and a tailored quote.</p>
+				<div class="mt-8">
+					<InquiryForm
+						packageId={pkg.id}
+						about={pkg.title}
+						whatsappNumber={data.site.whatsappNumber}
+						messagePlaceholder="Your preferred dates, who's travelling, the kind of lodges you like, any questions…"
+					/>
+				</div>
+			{/if}
 		</section>
 	</div>
 
@@ -262,6 +323,17 @@
 		<div class="bg-forest-900 text-paper overflow-hidden rounded-md p-7">
 			{#if pkg.fromPrice}<PriceTag price={pkg.fromPrice} {currency} size="lg" />{/if}
 			<dl class="mt-6 space-y-3 text-sm">
+				{#if departs}
+					<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+						<dt class="text-paper/60">Departs</dt><dd class="text-right font-semibold">{departs}</dd>
+					</div>
+					<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+						<dt class="text-paper/60">Bookings</dt>
+						<dd class="text-right font-semibold">
+							{tripStatus === 'OPEN' ? `Open until ${lastDay}` : tripStatus === 'CLOSED' ? 'Closed' : 'Departed'}
+						</dd>
+					</div>
+				{/if}
 				<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
 					<dt class="text-paper/60">Duration</dt><dd class="font-semibold">{duration}</dd>
 				</div>
@@ -278,11 +350,11 @@
 			</dl>
 			<div class="mt-7 grid gap-3">
 				<a href="#inquire" class="bg-paper text-forest-900 hover:bg-gold-300 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition-colors">
-					Inquire now <ArrowRightIcon class="size-4" />
+					{cta} <ArrowRightIcon class="size-4" />
 				</a>
 				<WhatsAppButton number={data.site.whatsappNumber} message={whatsappMessage} size="lg" class="w-full" />
 			</div>
-			<p class="text-paper/55 mt-5 text-center text-xs">No payment needed to inquire</p>
+			<p class="text-paper/55 mt-5 text-center text-xs">{tripStatus === 'OPEN' ? 'No payment online to book' : 'No payment needed to inquire'}</p>
 		</div>
 	</aside>
 </div>
@@ -320,8 +392,8 @@
 			<span class="text-forest-900 text-lg font-extrabold tabular-nums">{a.main}</span>
 		</p>
 	{:else}
-		<p class="text-forest-900 text-sm font-bold">{duration}</p>
+		<p class="text-forest-900 text-sm font-bold">{departs ?? duration}</p>
 	{/if}
-	<a href="#inquire" class="bg-forest-800 text-paper rounded-full px-6 py-3 text-sm font-bold">Inquire now</a>
+	<a href="#inquire" class="bg-forest-800 text-paper rounded-full px-6 py-3 text-sm font-bold">{cta}</a>
 </div>
 </div>

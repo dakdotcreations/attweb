@@ -1,3 +1,4 @@
+import { dev } from '$app/env';
 import { BETTER_AUTH_SECRET, BETTER_AUTH_URL } from '$app/env/private';
 import { getRequestEvent } from '$app/server';
 import { betterAuth } from 'better-auth';
@@ -41,6 +42,14 @@ export const auth = betterAuth({
 			storeOTP: 'hashed',
 			async sendVerificationOTP({ email, otp, type }) {
 				if (type !== 'sign-in') return;
+				if (dev) {
+					// Local dev usually has no working SMTP: print the code so sign-in still works.
+					console.info(`\n[dev] Sign-in code for ${email}: ${otp}\n`);
+					await sendLoginOtp(email, otp, OTP_EXPIRES_IN_SECONDS / 60).catch((err) =>
+						console.warn('[dev] OTP email not sent:', err instanceof Error ? err.message : err)
+					);
+					return;
+				}
 				await sendLoginOtp(email, otp, OTP_EXPIRES_IN_SECONDS / 60);
 			}
 		}),

@@ -5,6 +5,7 @@
 	import PostmarkedQuotes from '#lib/components/public/home/postmarked-quotes.svelte';
 	import ServiceHero from '#lib/components/public/home/service-hero.svelte';
 	import Seo from '#lib/components/public/seo.svelte';
+	import UpcomingTrips from '#lib/components/public/upcoming-trips.svelte';
 	import { DEVELOPER, LOGO } from '#lib/components/public/site.js';
 	import type { PageProps } from './$types';
 
@@ -52,6 +53,7 @@
 	whatsappNumber={data.site.whatsappNumber}
 	companyName={data.site.companyName}
 />
+<UpcomingTrips trips={data.trips} total={data.tripCount} currency={data.currency} />
 <JourneySheet packages={data.journeys} currency={data.currency} />
 <PostmarkedQuotes testimonials={data.testimonials} />
 <AlbumClose

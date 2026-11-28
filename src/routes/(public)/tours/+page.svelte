@@ -3,6 +3,7 @@
 	import PlanCta from '#lib/components/public/home/plan-cta.svelte';
 	import PackageCard from '#lib/components/public/package-card.svelte';
 	import PageHero from '#lib/components/public/page-hero.svelte';
+	import UpcomingTrips from '#lib/components/public/upcoming-trips.svelte';
 	import { reveal } from '#lib/components/public/reveal.js';
 	import { cn } from '#lib/utils.js';
 	import type { PageProps } from './$types';
@@ -11,6 +12,7 @@
 
 	const active = $derived(data.services.find((s) => s.slug === data.activeService) ?? null);
 	const title = $derived(active ? `${active.name} tours` : 'Tours & journeys');
+	const cover = $derived([...data.trips, ...data.packages].find((p) => p.coverImage)?.coverImage?.url ?? null);
 </script>
 
 <Seo
@@ -20,12 +22,12 @@
 		? `${active.name} packages from ${data.site.companyName}: prices, highlights and what's included.`
 		: `Gorilla trekking, safaris and holidays from ${data.site.companyName}, with prices, highlights and what's included.`}
 	path={active ? `/tours?service=${active.slug}` : '/tours'}
-	image={data.packages.find((p) => p.coverImage)?.coverImage?.url}
+	image={cover ?? undefined}
 />
 
 <PageHero
 	{title}
-	image={data.packages.find((p) => p.coverImage)?.coverImage?.url ?? null}
+	image={cover}
 	intro="Every journey can be tailored to your dates, group and budget. Pick one as a starting point and we'll shape it around you."
 	breadcrumbs={[{ label: 'Tours', href: '/tours' }]}
 >
@@ -49,11 +51,16 @@
 	{/if}
 </PageHero>
 
+{#key data.activeService}
+	<UpcomingTrips trips={data.trips} currency={data.currency} limit={Infinity} showAllHref={null} />
+{/key}
+
+{#if data.packages.length || !data.trips.length}
 <section>
 <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
 	{#if data.packages.length}
 		<p class="text-ink/60 mb-8 text-sm font-semibold">
-			{data.packages.length} {data.packages.length === 1 ? 'journey' : 'journeys'}
+			{data.packages.length} {data.packages.length === 1 ? 'journey' : 'journeys'}{#if data.trips.length}, tailored to your own dates{/if}
 		</p>
 		{#key data.activeService}
 			<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" {@attach reveal({ selector: ':scope > li', stagger: 0.08, start: 'top 95%' })}>
@@ -75,11 +82,12 @@
 	{/if}
 </div>
 </section>
+{/if}
 
 <PlanCta
 	whatsappNumber={data.site.whatsappNumber}
 	email={data.site.email}
 	address={data.site.address}
 	officeHours={data.site.officeHours}
-	image={data.packages.find((p) => p.coverImage)?.coverImage?.url ?? null}
+	image={cover}
 />

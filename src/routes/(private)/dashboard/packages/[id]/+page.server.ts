@@ -8,18 +8,21 @@ import {
 } from '#lib/server/forms.js';
 import { requireUser } from '#lib/server/guards.js';
 import { deletePackage, getPackage, savePackage } from '#lib/server/services/packages.js';
+import { packageBookingTotals } from '#lib/server/services/bookings.js';
 import { listServiceOptions } from '#lib/server/services/services.js';
 import { error, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
-	requireUser();
-	const [pkg, services] = await Promise.all([
-		params.id === 'new' ? null : getPackage(params.id),
-		listServiceOptions()
+	const user = requireUser();
+	const isNew = params.id === 'new';
+	const [pkg, services, bookingTotals] = await Promise.all([
+		isNew ? null : getPackage(params.id),
+		listServiceOptions(),
+		isNew ? null : packageBookingTotals(params.id)
 	]);
-	if (params.id !== 'new' && !pkg) error(404, 'Package not found');
-	return { pkg, services };
+	if (!isNew && !pkg) error(404, 'Package not found');
+	return { pkg, services, bookingTotals, canViewBookings: user.role === 'ADMIN' };
 };
 
 export const actions: Actions = {

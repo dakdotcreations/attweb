@@ -13,6 +13,7 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 			tagline: settings.tagline,
 			email: settings.email,
 			phone: settings.phone,
+			phone2: settings.phone2,
 			whatsappNumber: settings.whatsappNumber,
 			address: settings.address,
 			officeHours: settings.officeHours,
