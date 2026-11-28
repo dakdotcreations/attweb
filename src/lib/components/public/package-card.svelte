@@ -38,7 +38,7 @@
 	price={pkg.fromPrice}
 	{currency}
 	{size}
-	aspect={size === 'lg' ? 'landscape' : 'portrait'}
+	aspect="wide"
 	{eager}
 	class={className}
 />

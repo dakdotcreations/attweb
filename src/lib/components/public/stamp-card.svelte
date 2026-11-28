@@ -36,7 +36,8 @@
 		price?: StampPrice | null;
 		currency?: Currency;
 		size?: 'md' | 'lg';
-		aspect?: 'portrait' | 'square' | 'landscape';
+		/** wide: 4:3 (tour packages) */
+		aspect?: 'portrait' | 'square' | 'landscape' | 'wide';
 		headingLevel?: 2 | 3;
 		eager?: boolean;
 		class?: string;
@@ -68,7 +69,7 @@
 	<div
 		class={cn(
 			'bg-forest-800 relative isolate overflow-hidden',
-			aspect === 'portrait' ? 'aspect-[4/5]' : aspect === 'landscape' ? 'aspect-[4/5] sm:aspect-[16/10]' : 'aspect-square',
+			aspect === 'portrait' ? 'aspect-[4/5]' : aspect === 'landscape' ? 'aspect-[4/5] sm:aspect-[16/10]' : aspect === 'wide' ? 'aspect-[4/3]' : 'aspect-square',
 			!stub && 'flex-1'
 		)}
 	>
