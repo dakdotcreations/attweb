@@ -6,8 +6,13 @@ export const load: PageServerLoad = async ({ url, parent }) => {
 	// Ignore unknown/unpublished service filters instead of showing an empty list.
 	const requested = url.searchParams.get('service');
 	const serviceSlug = services.some((s) => s.slug === requested) ? requested! : undefined;
+	const [trips, packages] = await Promise.all([
+		listPublishedPackages({ schedule: 'trips', serviceSlug }),
+		listPublishedPackages({ schedule: 'regular', serviceSlug })
+	]);
 	return {
-		packages: await listPublishedPackages({ serviceSlug }),
+		trips,
+		packages,
 		activeService: serviceSlug ?? ''
 	};
 };

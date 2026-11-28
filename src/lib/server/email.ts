@@ -116,6 +116,131 @@ export async function sendInquiryConfirmation(
 	});
 }
 
+type BookingEmailData = {
+	reference: string;
+	name: string;
+	email: string;
+	phone: string | null;
+	country: string | null;
+	tripTitle: string;
+	/** "12 Dec 2026" */
+	tripDate: string;
+	travellers: number;
+	priceOption: string | null;
+	message: string;
+};
+
+/** Tells the team about a new booking on a scheduled trip. Reply-To is the customer. */
+export async function sendBookingNotification(to: string, booking: BookingEmailData, dashboardUrl: string) {
+	await transporter.sendMail({
+		from: SMTP_FROM,
+		to,
+		replyTo: booking.email,
+		subject: `New booking ${booking.reference}: ${booking.name} – ${booking.tripTitle} (${booking.tripDate})`,
+		text: [
+			`New booking ${booking.reference}`,
+			'',
+			`Trip: ${booking.tripTitle}`,
+			`Departs: ${booking.tripDate}`,
+			`Travellers: ${booking.travellers}`,
+			booking.priceOption && `Option: ${booking.priceOption}`,
+			'',
+			`Name: ${booking.name}`,
+			`Email: ${booking.email}`,
+			booking.phone && `Phone/WhatsApp: ${booking.phone}`,
+			booking.country && `Country: ${booking.country}`,
+			...(booking.message ? ['', booking.message] : []),
+			'',
+			`Open in dashboard: ${dashboardUrl}`
+		]
+			.filter((line): line is string => typeof line === 'string')
+			.join('\n'),
+		html: `
+			<div style="font-family:system-ui,sans-serif;max-width:560px;margin:auto;padding:24px;color:#111827">
+				<h2 style="margin:0 0 16px;color:#0b4d2c">New booking ${escapeHtml(booking.reference)}</h2>
+				<table style="font-size:14px;border-collapse:collapse">
+					${row('Trip', booking.tripTitle)}${row('Departs', booking.tripDate)}${row('Travellers', booking.travellers)}
+					${row('Option', booking.priceOption)}${row('Name', booking.name)}${row('Email', booking.email)}
+					${row('Phone / WhatsApp', booking.phone)}${row('Country', booking.country)}
+				</table>
+				${booking.message ? `<p style="white-space:pre-line;background:#f9fafb;border-radius:8px;padding:12px;font-size:14px">${escapeHtml(booking.message)}</p>` : ''}
+				<p><a href="${escapeHtml(dashboardUrl)}" style="display:inline-block;background:#0b4d2c;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Open in dashboard</a></p>
+			</div>`
+	});
+}
+
+type BookingCustomerEmail = {
+	name: string;
+	reference: string;
+	tripTitle: string;
+	tripDate: string;
+	travellers: number;
+	companyName: string;
+	whatsappUrl: string | null;
+};
+
+function customerEmail(data: BookingCustomerEmail, paragraphs: string[], subject: string) {
+	const first = data.name.split(' ')[0] || data.name;
+	const summary = `${data.tripTitle}, departing ${data.tripDate}, ${data.travellers} traveller${data.travellers === 1 ? '' : 's'}`;
+	return {
+		from: SMTP_FROM,
+		subject,
+		text: [
+			`Hi ${first},`,
+			'',
+			...paragraphs,
+			'',
+			`Booking ${data.reference}: ${summary}.`,
+			data.whatsappUrl ? `Questions? Chat with us on WhatsApp: ${data.whatsappUrl}` : '',
+			'',
+			'Your journey, our passion.',
+			data.companyName
+		].join('\n'),
+		html: `
+			<div style="font-family:system-ui,sans-serif;max-width:520px;margin:auto;padding:24px;color:#111827">
+				<p>Hi ${escapeHtml(first)},</p>
+				${paragraphs.map((p) => `<p style="white-space:pre-line">${escapeHtml(p)}</p>`).join('')}
+				<p style="background:#f9fafb;border-radius:8px;padding:12px;font-size:14px">Booking <strong>${escapeHtml(data.reference)}</strong><br>${escapeHtml(summary)}</p>
+				${data.whatsappUrl ? `<p><a href="${escapeHtml(data.whatsappUrl)}" style="display:inline-block;background:#22c55e;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Chat with us on WhatsApp</a></p>` : ''}
+				<p style="color:#0b4d2c;font-style:italic">Your journey, our passion.</p>
+				<p style="color:#6b7280;font-size:13px">${escapeHtml(data.companyName)}</p>
+			</div>`
+	};
+}
+
+/** Receipt to the customer right after they book. */
+export async function sendBookingReceived(to: string, data: BookingCustomerEmail) {
+	await transporter.sendMail({
+		to,
+		...customerEmail(
+			data,
+			[
+				`Thank you for booking with ${data.companyName}. We've received your booking request and will confirm your place shortly.`,
+				"We'll send updates about the trip to this email address. No payment is taken online."
+			],
+			`We've received your booking ${data.reference} – ${data.tripTitle}`
+		)
+	});
+}
+
+/** Tells the customer their booking was confirmed or cancelled, with an optional note from the team. */
+export async function sendBookingStatusUpdate(
+	to: string,
+	data: BookingCustomerEmail & { status: 'PENDING' | 'CONFIRMED' | 'CANCELLED'; note: string }
+) {
+	const lead = {
+		CONFIRMED: `Good news: your place on ${data.tripTitle} is confirmed.`,
+		CANCELLED: `Your booking for ${data.tripTitle} has been cancelled.`,
+		PENDING: `Your booking for ${data.tripTitle} is being reviewed by our team.`
+	}[data.status];
+	const subject = {
+		CONFIRMED: `Booking ${data.reference} confirmed – ${data.tripTitle}`,
+		CANCELLED: `Booking ${data.reference} cancelled – ${data.tripTitle}`,
+		PENDING: `Update on booking ${data.reference} – ${data.tripTitle}`
+	}[data.status];
+	await transporter.sendMail({ to, ...customerEmail(data, [lead, ...(data.note ? [data.note] : [])], subject) });
+}
+
 export async function sendInviteEmail(to: string, name: string, loginUrl: string, invitedBy: string) {
 	const greeting = name ? `Hi ${name},` : 'Hi,';
 	await transporter.sendMail({

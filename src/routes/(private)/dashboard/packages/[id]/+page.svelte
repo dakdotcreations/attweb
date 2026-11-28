@@ -6,5 +6,5 @@
 </script>
 
 {#key data.pkg?.id ?? 'new'}
-	<PackageForm pkg={data.pkg} services={data.services} />
+	<PackageForm pkg={data.pkg} services={data.services} bookingTotals={data.bookingTotals} canViewBookings={data.canViewBookings} />
 {/key}

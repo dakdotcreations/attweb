@@ -31,6 +31,7 @@
 		email: s.email ?? '',
 		inquiryEmail: s.inquiryEmail ?? '',
 		phone: s.phone ?? '',
+		phone2: s.phone2 ?? '',
 		whatsappNumber: s.whatsappNumber ?? '',
 		address: s.address ?? '',
 		officeHours: s.officeHours ?? '',
@@ -111,6 +112,7 @@
 							description: 'Used for the WhatsApp buttons on the website.'
 						})}
 						{@render text('phone', 'Phone', PhoneIcon, { type: 'tel', max: 40 })}
+						{@render text('phone2', 'Second phone', PhoneIcon, { type: 'tel', max: 40, description: 'Optional. Shown under the first phone.' })}
 						{@render text('email', 'Public email', MailIcon, { type: 'email', placeholder: 'info@…' })}
 						{@render text('inquiryEmail', 'Inquiry notifications email', BellIcon, {
 							type: 'email',

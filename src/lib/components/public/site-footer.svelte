@@ -14,6 +14,7 @@
 		tagline: string | null;
 		email: string | null;
 		phone: string | null;
+		phone2?: string | null;
 		whatsappNumber: string | null;
 		address: string | null;
 		officeHours: string | null;
@@ -72,12 +73,12 @@
 				{#if site.address}
 					<li class="flex gap-2"><MapPinIcon class="text-gold-400 mt-0.5 size-4 shrink-0" /><span class="whitespace-pre-line">{site.address}</span></li>
 				{/if}
-				{#if site.phone}
+				{#each [site.phone, site.phone2].filter(Boolean) as number (number)}
 					<li class="flex gap-2">
 						<PhoneIcon class="text-gold-400 mt-0.5 size-4 shrink-0" />
-						<a href="tel:{site.phone.replace(/[^\d+]/g, '')}" class="hover:text-gold-400">{site.phone}</a>
+						<a href="tel:{number!.replace(/[^\d+]/g, '')}" class="hover:text-gold-400">{number}</a>
 					</li>
-				{/if}
+				{/each}
 				{#if whatsapp}
 					<li class="flex gap-2">
 						<BrandIcon name="whatsapp" class="text-gold-400 mt-0.5 size-4 shrink-0" />

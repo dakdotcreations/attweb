@@ -22,6 +22,12 @@
 	/** A flight/study request that failed validation without JS is re-shown in its own form. */
 	const failed = $derived(form && 'kind' in form ? form : null);
 	const whatsapp = $derived(whatsappLink(site.whatsappNumber, "Hi Altura, I'd like to plan a trip."));
+	/** Phone lines, numbered only when there are two. */
+	const phones = $derived(
+		[site.phone, site.phone2]
+			.filter((n): n is string => !!n?.trim())
+			.map((number, i, all) => ({ number, label: all.length > 1 ? `Phone ${i + 1}` : 'Phone' }))
+	);
 	const mapsUrl = $derived(
 		site.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.address}`)}` : null
 	);
@@ -119,12 +125,24 @@
 						</span>
 					</li>
 				{/if}
-				{#if site.phone}
+				{#if whatsapp}
 					<li class="flex gap-3">
-						<PhoneIcon class="text-gold-400 mt-0.5 size-5 shrink-0" />
-						<a href="tel:{site.phone.replace(/[^\d+]/g, '')}" class="hover:text-gold-300">{site.phone}</a>
+						<BrandIcon name="whatsapp" class="text-gold-400 mt-0.5 size-5 shrink-0" />
+						<span>
+							<a href={whatsapp} target="_blank" rel="noopener noreferrer" class="hover:text-gold-300">{site.whatsappNumber}</a>
+							<span class="text-paper/55 block text-xs">WhatsApp</span>
+						</span>
 					</li>
 				{/if}
+				{#each phones as p (p.number)}
+					<li class="flex gap-3">
+						<PhoneIcon class="text-gold-400 mt-0.5 size-5 shrink-0" />
+						<span>
+							<a href="tel:{p.number.replace(/[^\d+]/g, '')}" class="hover:text-gold-300">{p.number}</a>
+							<span class="text-paper/55 block text-xs">{p.label}</span>
+						</span>
+					</li>
+				{/each}
 				{#if site.email}
 					<li class="flex gap-3">
 						<MailIcon class="text-gold-400 mt-0.5 size-5 shrink-0" />

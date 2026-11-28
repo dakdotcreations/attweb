@@ -3,7 +3,7 @@ import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
 	plugins: [
 		tailwindcss(),
 		sveltekit({
@@ -23,7 +23,9 @@ export default defineConfig({
 		// sanitize-html is CommonJS but require()s htmlparser2 v12, which is ESM-only. Node 22+ copes,
 		// Vercel's function runtime doesn't (ERR_REQUIRE_ESM on every page). Bundling it converts it
 		// to ESM, so htmlparser2 is loaded with `import` instead.
-		noExternal: ['sanitize-html']
+		// Build only: in `vite dev` the module runner can't evaluate the bundled CommonJS
+		// ("require is not defined" on every page), and Node loads it fine unbundled.
+		noExternal: command === 'build' ? ['sanitize-html'] : []
 	},
 	optimizeDeps: {
 		// Scan every route up front so all deps (simple-icons, gsap, per-icon lucide imports…) are
@@ -31,4 +33,4 @@ export default defineConfig({
 		// re-optimize mid-request: stale chunks 504, the page module fails to load, and Kit shows a 500.
 		entries: ['src/routes/**/+*.{svelte,ts}']
 	}
-});
+}));
