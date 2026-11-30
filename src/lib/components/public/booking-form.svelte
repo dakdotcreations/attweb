@@ -16,6 +16,7 @@
 	let {
 		tripTitle,
 		departs,
+		event = false,
 		lastDay = null,
 		options = [],
 		whatsappNumber,
@@ -27,6 +28,8 @@
 		tripTitle: string;
 		/** "12 Dec 2026" */
 		departs: string;
+		/** An event: "registration" wording instead of "booking" */
+		event?: boolean;
 		/** Last day to book, "5 Dec 2026" */
 		lastDay?: string | null;
 		/** Price tiers the visitor can pick, with the price already formatted */
@@ -98,7 +101,7 @@
 		<p class="text-ink/70 mx-auto mt-3 max-w-md">
 			{#if reference}Your booking reference is <strong class="text-forest-900">{reference}</strong>.{/if}
 			We've emailed you a copy and will confirm your place for <strong class="text-forest-900">{tripTitle}</strong> ({departs}) shortly.
-			Trip updates will come to the same email.
+			{event ? 'Event' : 'Trip'} updates will come to the same email.
 		</p>
 		<div class="mt-6 flex flex-wrap justify-center gap-3">
 			<WhatsAppButton
@@ -132,8 +135,8 @@
 		}}
 	>
 		<p class="bg-forest-100 text-forest-900 mb-6 rounded-md px-4 py-3 text-sm">
-			Booking <strong>{tripTitle}</strong>, departing <strong>{departs}</strong>.
-			{#if lastDay}<span class="block text-xs">Bookings close after {lastDay}.</span>{/if}
+			{event ? 'Registering for' : 'Booking'} <strong>{tripTitle}</strong>, {event ? 'on' : 'departing'} <strong>{departs}</strong>.
+			{#if lastDay}<span class="block text-xs">{event ? 'Registration closes' : 'Bookings close'} after {lastDay}.</span>{/if}
 		</p>
 
 		<input type="hidden" name="sourceUrl" value={page.url.pathname} />
@@ -148,7 +151,7 @@
 			</div>
 			{@render input('email', 'Email', { type: 'email', autocomplete: 'email', required: true, max: 200, inputmode: 'email' })}
 			{@render input('phone', 'WhatsApp / phone', { type: 'tel', autocomplete: 'tel', placeholder: '+256 700 000000', max: 40, inputmode: 'tel' })}
-			<p class="text-ink/60 -mt-2 text-sm sm:col-span-2">We send your confirmation and trip updates to this email.</p>
+			<p class="text-ink/60 -mt-2 text-sm sm:col-span-2">We send your confirmation and {event ? 'event' : 'trip'} updates to this email.</p>
 
 			<div>
 				{@render label('travellers', 'Number of travellers', true)}
@@ -206,7 +209,7 @@
 				disabled={submitting}
 				class="bg-forest-800 text-paper hover:bg-forest-700 focus-visible:ring-forest-700/30 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold transition-colors focus-visible:ring-4 focus-visible:outline-none disabled:opacity-60"
 			>
-				{#if submitting}<LoaderIcon class="size-4 animate-spin" />Booking…{:else}<TicketIcon class="size-4" />Book my place{/if}
+				{#if submitting}<LoaderIcon class="size-4 animate-spin" />Booking…{:else}<TicketIcon class="size-4" />{event ? 'Register' : 'Book my place'}{/if}
 			</button>
 			<p class="text-ink/55 text-xs">No payment online. We'll confirm your place and payment details by email.</p>
 		</div>

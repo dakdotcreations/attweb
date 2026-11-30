@@ -1,3 +1,4 @@
+import { PACKAGE_KINDS, PRICE_TIERS } from '#lib/packages.js';
 import { slugSchema } from '#lib/slug.js';
 import { z } from 'zod';
 import {
@@ -18,6 +19,7 @@ const amount = (max: number) =>
 export const packagePriceSchema = z
 	.object({
 		label: requiredText(100, 'Label'),
+		tier: z.enum(PRICE_TIERS).nullable(),
 		amountUGX: amount(2_000_000_000),
 		amountUSD: amount(1_000_000),
 		isFromPrice: z.boolean()
@@ -43,6 +45,7 @@ export const packageSchema = z
 		durationDays: z.number('Enter the number of days').int('Use a whole number').min(1, 'At least 1 day').max(365),
 		durationNights: z.number().int('Use a whole number').min(0).max(365).nullable(),
 		location: nullableText(120, 'Location'),
+		kind: z.enum(PACKAGE_KINDS),
 		/** Set = scheduled trip (booking form). Empty = regular package (inquiry form). */
 		startDate: dateOnly,
 		bookingsCloseAt: dateOnly,
@@ -51,7 +54,7 @@ export const packageSchema = z
 		serviceIds: z.array(z.string().min(1)).max(20),
 		prices: z
 			.array(packagePriceSchema)
-			.max(20, 'At most 20 price tiers')
+			.max(20, 'At most 20 prices')
 			.refine((prices) => prices.filter((p) => p.isFromPrice).length <= 1, 'Only one price can be the "from" price'),
 		highlights: bulletList('Highlight'),
 		inclusions: bulletList('Inclusion'),
@@ -62,6 +65,9 @@ export const packageSchema = z
 		...seoSchema
 	})
 	.superRefine((p, ctx) => {
+		if (p.kind === 'EVENT' && !p.startDate) {
+			ctx.addIssue({ code: 'custom', path: ['startDate'], message: 'Events need a date' });
+		}
 		if (p.bookingsCloseAt && !p.startDate) {
 			ctx.addIssue({ code: 'custom', path: ['bookingsCloseAt'], message: 'Set a departure date first' });
 		} else if (p.bookingsCloseAt && p.startDate && p.bookingsCloseAt > p.startDate) {

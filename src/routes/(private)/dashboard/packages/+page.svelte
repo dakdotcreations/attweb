@@ -100,7 +100,7 @@
 							{#if pkg.startDate}
 								<div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
 									<span class="inline-flex items-center gap-1 font-medium">
-										<TicketIcon class="size-3.5" aria-hidden="true" />Trip · {formatDateOnly(pkg.startDate)}
+										<TicketIcon class="size-3.5" aria-hidden="true" />{pkg.kind === 'EVENT' ? 'Event' : 'Trip'} · {formatDateOnly(pkg.startDate)}
 									</span>
 									<TripStateBadge startDate={pkg.startDate} bookingsCloseAt={pkg.bookingsCloseAt} />
 								</div>

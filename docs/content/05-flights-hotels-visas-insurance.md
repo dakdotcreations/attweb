@@ -122,17 +122,21 @@ Your request goes straight to our ticketing desk. We'll reply with options and p
 **Slug:** `mombasa-beach-getaway-4-days`
 **Location:** Mombasa, Kenya
 **Duration:** 4 days / 3 nights
+**Type:** Tour
+**Scheduled trip:** No (inquiry form)
 **Featured:** No
 **Services:** Air Ticketing, Hotel Booking, Visas & Travel Insurance, Holiday Packages
 
 **Summary:**
 Mombasa's beaches, historic Fort Jesus and Old Town charm on a relaxed 4-day getaway. 4★ hotel with breakfast and dinner, airport or SGR transfers and guided sightseeing included.
 
-**Prices** (from the flyer)
+**Prices** (Classic from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (land package) | | 550 | ✅ |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person sharing (land package) | | 550 | ✅ |
+| Comfort | Per person sharing (land package) | | 720 | |
+| Gold | Per person sharing (land package) | | 960 | |
 
 **SEO title:** Mombasa Beach Getaway: 4 Days from USD 550 | Altura Tours
 **SEO description:** 3 nights in a 4★ Mombasa hotel with breakfast and dinner, transfers, Fort Jesus and Old Town tours. Add flights from Entebbe. From USD 550 pp.
@@ -178,17 +182,21 @@ During your stay you'll take a guided **Fort Jesus tour**, visiting the 16th-cen
 **Slug:** `christmas-in-phuket`
 **Location:** Phuket, Thailand
 **Duration:** 4 days / 3 nights
+**Type:** Tour
+**Scheduled trip:** No (inquiry form)
 **Featured:** No
 **Services:** Air Ticketing, Hotel Booking, Visas & Travel Insurance, Holiday Packages
 
 **Summary:**
 Spend Christmas on Thailand's tropical coast: a 4★ hotel, daily breakfast, a Phi Phi Islands boat tour and airport transfers, with flights from Entebbe booked by our ticketing team.
 
-**Prices** (from the flyer)
+**Prices** (Classic from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (land package) | | 550 | ✅ |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person sharing (land package) | | 550 | ✅ |
+| Comfort | Per person sharing (land package) | | 720 | |
+| Gold | Per person sharing (land package) | | 960 | |
 
 **SEO title:** Christmas in Phuket: 4-Day Beach Holiday from USD 550 | Altura
 **SEO description:** 3 nights in a 4★ Phuket hotel with breakfast, a Phi Phi Islands tour and airport transfers. Flights from Entebbe arranged. From USD 550 per person.
@@ -314,17 +322,21 @@ Fill in the flight request form on our Air Ticketing, Hotel Booking, Visas & Tra
 **Slug:** `egypt-cairo-escape`
 **Location:** Cairo & Giza, Egypt
 **Duration:** 4 days / 3 nights
+**Type:** Tour
+**Scheduled trip:** No (inquiry form)
 **Featured:** Yes
 **Services:** Air Ticketing, Hotel Booking, Visas & Travel Insurance, Holiday Packages
 
 **Summary:**
 Timeless history and unforgettable experiences: the Pyramids of Giza and the Sphinx, Islamic Cairo, Khan el-Khalili bazaar and the Nile, with a 4★ hotel, guided sightseeing and Egypt visa support.
 
-**Prices** (from the flyer)
+**Prices** (Classic from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing | | 640 | ✅ |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person sharing | | 640 | ✅ |
+| Comfort | Per person sharing | | 830 | |
+| Gold | Per person sharing | | 1,120 | |
 
 **SEO title:** Egypt: Cairo Escape, 4 Days from USD 640 | Altura Tours
 **SEO description:** Pyramids of Giza, the Sphinx, Islamic Cairo and Khan el-Khalili. 3 nights in a 4★ hotel, guided sightseeing, entrance fees and Egypt visa support.
@@ -370,71 +382,6 @@ All **entrance fees** and **private or shared vehicle** transport for the tours 
 - Lunches, dinners and drinks
 - Felucca ride (optional, unless confirmed)
 - Tips and personal expenses
-
----
-
-## PACKAGE 4: Dubai City Break
-
-**Title:** Dubai City Break with Visa: 5 Days / 4 Nights
-**Slug:** `dubai-city-break-with-visa`
-**Location:** Dubai, United Arab Emirates
-**Duration:** 5 days / 4 nights
-**Featured:** Yes
-**Services:** Air Ticketing, Hotel Booking, Visas & Travel Insurance, Holiday Packages
-
-**Summary:**
-Skyscrapers, desert dunes and world-class shopping. Your UAE visit visa, 4★ hotel, desert safari, Dubai city tour and a Marina dhow cruise, all arranged from Kampala.
-
-**Prices** `[confirm: new package, not on a flyer]`
-
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (land + visa, no flight) | 2,900,000 | 790 | ✅ |
-| Per person sharing (with return flight from Entebbe) | 4,800,000 | 1,300 | |
-| Child under 12 (sharing with 2 adults) | 1,700,000 | 460 | |
-
-**SEO title:** Dubai City Break with UAE Visa from Kampala | Altura Tours
-**SEO description:** 5 days in Dubai with UAE visa, 4★ hotel, desert safari, city tour and Marina dhow cruise. Flights from Entebbe available. Enquire with Altura.
-
-### Description
-
-Dubai is one of the most popular trips for Ugandan travellers, and for good reason. It's only about five hours from Entebbe, it's safe and it's spectacular, with something for everyone: shoppers, families, couples and business travellers.
-
-The biggest hurdle is usually the visa. Ugandan passport holders need a **UAE visit visa before departure**, and we take care of it as part of this package. You send us your documents, we handle the application, and you receive your e-visa by email.
-
-Once you land, you're transferred to your **4★ hotel**, your home for four nights with **daily breakfast**. Your experiences include:
-
-- **A Dubai city tour:** Jumeirah Beach, photo stops at the Burj Al Arab, the Dubai Frame and old Dubai's gold and spice souks, with an abra water-taxi ride across Dubai Creek
-- **A desert safari:** dune bashing in a 4x4, a camel ride, sandboarding and a barbecue dinner under the stars with live entertainment
-- **A Dubai Marina dhow cruise:** dinner on the water, surrounded by the city lights
-
-You'll also have free time for **Dubai Mall**, the **Burj Khalifa** (tickets on request), and the Global Village, which is open in the cooler months.
-
-**Want flights too?** Choose the flight-inclusive price, and our ticketing team will book you on Emirates, flydubai or Uganda Airlines from Entebbe.
-
-### Highlights
-- UAE visit visa processed for you
-- Desert safari with dune bashing, camel ride and BBQ dinner
-- Dubai city tour, including the gold and spice souks
-- Dhow dinner cruise in Dubai Marina
-- Free time for Dubai Mall and the Burj Khalifa
-- Easy flights from Entebbe (about 5 hours)
-
-### Inclusions
-- UAE visit visa (30-day single entry)
-- 4 nights in a 4★ hotel with daily breakfast
-- Return airport transfers in Dubai
-- Half-day Dubai city tour
-- Desert safari with BBQ dinner
-- Dubai Marina dhow cruise with dinner
-- Return economy flight from Entebbe (flight-inclusive price only)
-
-### Exclusions
-- Travel insurance (we can arrange it)
-- Tourism Dirham fee charged by the hotel
-- Burj Khalifa tickets and theme parks
-- Lunches and other meals not stated
-- Personal shopping and expenses
 
 ---
 

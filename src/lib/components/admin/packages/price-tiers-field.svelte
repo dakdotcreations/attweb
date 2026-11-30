@@ -1,10 +1,12 @@
 <!--
-	Labeled price tiers with UGX and USD amounts (both set by the business, no conversion).
-	One tier can be marked as the "from" price shown on package cards.
+	Per-person price options, each with a tier (Classic, Comfort, Gold) and UGX and USD amounts
+	(both set by the business, no conversion). One option can be the "from" price shown on cards.
 -->
 <script lang="ts">
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
+	import * as Select from '#lib/components/ui/select/index.js';
+	import { PRICE_TIERS, priceTierMeta, type PriceTier } from '#lib/packages.js';
 	import type { PackagePriceInput } from '#lib/schemas/packages.js';
 	import ArrowDownIcon from '@lucide/svelte/icons/arrow-down';
 	import ArrowUpIcon from '@lucide/svelte/icons/arrow-up';
@@ -16,8 +18,18 @@
 		errors = {}
 	}: { value?: PackagePriceInput[]; errors?: Record<string, string> } = $props();
 
+	/** The next tier not used yet, so "Add price" walks Classic → Comfort → Gold. */
+	function nextTier(): PriceTier | null {
+		return PRICE_TIERS.find((t) => !value.some((p) => p.tier === t)) ?? null;
+	}
+
 	function add() {
-		value = [...value, { label: '', amountUGX: null, amountUSD: null, isFromPrice: value.length === 0 }];
+		value = [...value, { label: 'Per person', tier: nextTier(), amountUGX: null, amountUSD: null, isFromPrice: value.length === 0 }];
+	}
+
+	/** Select values are strings; "" means no tier. */
+	function setTier(index: number, tier: string) {
+		value[index].tier = (PRICE_TIERS as readonly string[]).includes(tier) ? (tier as PriceTier) : null;
 	}
 
 	function remove(index: number) {
@@ -45,13 +57,23 @@
 <div class="space-y-3">
 	{#each value as price, index (index)}
 		<div class="rounded-lg border p-3">
-			<div class="grid gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+			<div class="grid gap-3 sm:grid-cols-[8rem_minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+				<div>
+					<label class="text-muted-foreground mb-1 block text-xs font-medium" for="price-tier-{index}">Tier</label>
+					<Select.Root type="single" value={price.tier ?? ''} onValueChange={(v) => setTier(index, v)}>
+						<Select.Trigger id="price-tier-{index}" class="w-full">{price.tier ? priceTierMeta[price.tier].label : 'No tier'}</Select.Trigger>
+						<Select.Content>
+							{#each PRICE_TIERS as t (t)}<Select.Item value={t} label={priceTierMeta[t].label} />{/each}
+							<Select.Item value="" label="No tier" />
+						</Select.Content>
+					</Select.Root>
+				</div>
 				<div>
 					<label class="text-muted-foreground mb-1 block text-xs font-medium" for="price-label-{index}">Label</label>
 					<Input
 						id="price-label-{index}"
 						bind:value={price.label}
-						placeholder="e.g. Per person (2 pax)"
+						placeholder="e.g. Per person (sharing)"
 						maxlength={100}
 						aria-invalid={err(index, 'label') ? true : undefined}
 					/>

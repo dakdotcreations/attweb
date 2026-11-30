@@ -48,127 +48,6 @@ Gorilla trekking pairs naturally with a [guided wildlife safari](/services/guide
 
 ---
 
-## PACKAGE 1: Bwindi Gorilla Express
-
-**Title:** 3-Day Bwindi Gorilla Trekking Express
-**Slug:** `3-day-bwindi-gorilla-trekking`
-**Location:** Bwindi Impenetrable National Park, Uganda
-**Duration:** 3 days / 2 nights
-**Featured:** Yes
-**Services:** Gorilla & Chimpanzee Trekking
-
-**Summary:**
-Short on time? This focused trip takes you from Kampala to Bwindi Impenetrable Forest for a full gorilla trek and an unforgettable hour with a habituated mountain gorilla family.
-
-**Prices** `[confirm: includes one gorilla permit at the current UWA rate]`
-
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (2 travellers), permit included | | 1,450 | ✅ |
-| Per person sharing (4+ travellers), permit included | | 1,250 | |
-| East African citizens, per person sharing, permit included | 2,400,000 | | |
-
-**SEO title:** 3-Day Bwindi Gorilla Trekking Safari from Kampala | Altura
-**SEO description:** Trek mountain gorillas in Bwindi on a 3-day trip from Kampala. Gorilla permit, lodge, transport and guide included. Enquire for dates.
-
-### Description
-
-This is the shortest practical way to see mountain gorillas in Uganda, and it's ideal for business travellers, add-ons to another trip, or anyone with only a long weekend.
-
-On **day one**, your driver-guide collects you from Kampala or Entebbe for the scenic drive to south-western Uganda. You'll pass the Equator, banana plantations and the rolling hills of Kigezi, known as the Switzerland of Africa. You arrive at your lodge on the edge of Bwindi Impenetrable National Park in the evening.
-
-**Day two** is trekking day. After an early breakfast you report to the park headquarters for a ranger briefing and are assigned a gorilla family. Then you set off with rangers and trackers through the forest. The trek can take from one to several hours. When you find the gorillas, you spend **one magical hour** watching them feed, play and rest. Afterwards you can visit a local community or simply relax at the lodge.
-
-On **day three** you drive back to Kampala, arriving in the evening.
-
-Prefer to fly? We can arrange a scheduled flight from Entebbe to Kihihi or Kisoro, which turns a 9–10-hour drive into about an hour in the air.
-
-### Highlights
-- One full hour with a habituated mountain gorilla family
-- Trek through the ancient rainforest of Bwindi Impenetrable National Park
-- Scenic drive through south-western Uganda's terraced hills
-- Equator crossing stop for photos
-- Optional community visit near the park
-
-### Inclusions
-- One gorilla trekking permit per person
-- Private 4x4 safari vehicle with fuel and an English-speaking driver-guide
-- 2 nights' accommodation in a lodge near the trailhead, full board
-- Park ranger and tracker services
-- Bottled drinking water in the vehicle
-- Kampala or Entebbe pick-up and drop-off
-
-### Exclusions
-- International flights
-- Uganda visa
-- Travel insurance
-- Porter fees (recommended, payable at the trailhead)
-- Domestic flights to Kihihi or Kisoro (optional upgrade)
-- Drinks, tips and personal expenses
-
----
-
-## PACKAGE 2: Primates of Uganda
-
-**Title:** 6-Day Primates of Uganda: Chimpanzees, Gorillas & Queen Elizabeth
-**Slug:** `6-day-primates-of-uganda-chimpanzee-gorilla`
-**Location:** Kibale Forest, Queen Elizabeth & Bwindi, Uganda
-**Duration:** 6 days / 5 nights
-**Featured:** Yes
-**Services:** Gorilla & Chimpanzee Trekking, Guided Wildlife Safaris
-
-**Summary:**
-Uganda's best primate journey: chimpanzee tracking in Kibale Forest, a Kazinga Channel cruise and lion country in Queen Elizabeth, then mountain gorilla trekking in Bwindi.
-
-**Prices** `[confirm: includes gorilla and chimpanzee permits at current UWA rates]`
-
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (2 travellers), mid-range lodges, permits included | | 2,650 | ✅ |
-| Per person sharing (2 travellers), luxury lodges, permits included | | 4,200 | |
-| Single traveller supplement | | 450 | |
-
-**SEO title:** 6-Day Uganda Gorilla & Chimpanzee Safari | Altura Tours
-**SEO description:** Chimpanzees in Kibale, a boat safari in Queen Elizabeth and gorilla trekking in Bwindi, all on one 6-day guided trip with permits included.
-
-### Description
-
-This journey brings together the very best of Uganda's forests and savannah, and it's our most requested trip for travellers who want to see primates.
-
-You begin with the drive west to **Fort Portal**, a green town of tea estates and crater lakes at the foot of the Rwenzori Mountains. The next morning you go **chimpanzee tracking in Kibale Forest National Park**, which has the highest concentration of primates in East Africa. In the afternoon, a guided walk in the **Bigodi Wetland Sanctuary** is excellent for birds and monkeys.
-
-Then you head south into **Queen Elizabeth National Park** for a game drive and a **boat cruise along the Kazinga Channel**, among hippos, elephants and buffalo. On your way to Bwindi you pass through the **Ishasha sector**, home of the famous tree-climbing lions.
-
-The highlight comes on day five: a **gorilla trek in Bwindi Impenetrable Forest** and a full hour with a mountain gorilla family. On the final day you return to Kampala or Entebbe, or carry on to Lake Bunyonyi for a few restful days.
-
-### Highlights
-- Chimpanzee tracking in Kibale Forest National Park
-- Mountain gorilla trekking in Bwindi Impenetrable Forest
-- Kazinga Channel boat cruise in Queen Elizabeth National Park
-- Search for the tree-climbing lions of Ishasha
-- Bigodi Wetland walk for birds and primates
-- Crater lakes and tea country around Fort Portal
-
-### Inclusions
-- One gorilla permit and one chimpanzee permit per person
-- Private 4x4 safari vehicle with fuel and an English-speaking driver-guide
-- 5 nights' accommodation in your chosen lodge category, full board
-- Park entry fees for Kibale, Queen Elizabeth and Bwindi
-- Kazinga Channel boat cruise
-- Bigodi Wetland Sanctuary guided walk
-- Bottled drinking water in the vehicle
-- Kampala or Entebbe pick-up and drop-off
-
-### Exclusions
-- International flights
-- Uganda visa
-- Travel insurance
-- Porter fees for the gorilla trek
-- Drinks, tips and personal expenses
-- Optional activities (golden monkey trekking, Batwa community experience)
-
----
-
 ## ARTICLE
 
 **Title:** Gorilla Trekking in Uganda: Permits, Fitness and What to Pack
@@ -247,7 +126,7 @@ These rules protect the gorillas, which are vulnerable to human illnesses:
 
 ## Chimpanzees: the perfect partner
 
-Most travellers combine gorillas with **chimpanzee tracking in Kibale Forest**. Chimps are faster, louder and more active than gorillas. Following them as they call and climb through the trees is a very different experience, and a thrilling one. Our [6-Day Primates of Uganda](/tours/6-day-primates-of-uganda-chimpanzee-gorilla) package covers both.
+Most travellers combine gorillas with **chimpanzee tracking in Kibale Forest**. Chimps are faster, louder and more active than gorillas. Following them as they call and climb through the trees is a very different experience, and a thrilling one. We can plan a trip that covers both.
 
 ## Ready to meet the gorillas?
 

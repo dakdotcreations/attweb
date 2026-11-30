@@ -4,6 +4,7 @@
 	import JourneySheet from '#lib/components/public/home/journey-sheet.svelte';
 	import PostmarkedQuotes from '#lib/components/public/home/postmarked-quotes.svelte';
 	import ServiceHero from '#lib/components/public/home/service-hero.svelte';
+	import TopSpots from '#lib/components/public/home/top-spots.svelte';
 	import Seo from '#lib/components/public/seo.svelte';
 	import UpcomingTrips from '#lib/components/public/upcoming-trips.svelte';
 	import { DEVELOPER, LOGO } from '#lib/components/public/site.js';
@@ -55,6 +56,18 @@
 />
 <UpcomingTrips trips={data.trips} total={data.tripCount} currency={data.currency} />
 <JourneySheet packages={data.journeys} currency={data.currency} />
+<UpcomingTrips
+	id="events"
+	trips={data.events}
+	total={data.eventCount}
+	currency={data.currency}
+	showAllHref="/tours#events"
+	title="Events"
+	eyebrow={data.events.length === 1 ? 'Next event' : 'Coming up'}
+	intro="Medical camps, expos and other dated events we organise. Register online to save your place."
+	noun="events"
+/>
+<TopSpots spots={data.topSpots} />
 <PostmarkedQuotes testimonials={data.testimonials} />
 <ContactClose
 	whatsappNumber={data.site.whatsappNumber}

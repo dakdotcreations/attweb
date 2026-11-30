@@ -12,7 +12,7 @@
 
 	const active = $derived(data.services.find((s) => s.slug === data.activeService) ?? null);
 	const title = $derived(active ? `${active.name} tours` : 'Tours & journeys');
-	const cover = $derived([...data.trips, ...data.packages].find((p) => p.coverImage)?.coverImage?.url ?? null);
+	const cover = $derived([...data.trips, ...data.events, ...data.packages].find((p) => p.coverImage)?.coverImage?.url ?? null);
 </script>
 
 <Seo
@@ -55,7 +55,24 @@
 	<UpcomingTrips trips={data.trips} currency={data.currency} limit={Infinity} showAllHref={null} />
 {/key}
 
-{#if data.packages.length || !data.trips.length}
+{#if data.events.length}
+	<div class="border-paper/10 border-t">
+		{#key data.activeService}
+			<UpcomingTrips
+				id="events"
+				trips={data.events}
+				currency={data.currency}
+				limit={Infinity}
+				showAllHref={null}
+				title="Events"
+				eyebrow={data.events.length === 1 ? 'Next event' : 'Coming up'}
+				intro="Medical camps, expos and other dated events we organise. Register online to save your place."
+			/>
+		{/key}
+	</div>
+{/if}
+
+{#if data.packages.length || (!data.trips.length && !data.events.length)}
 <section>
 <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
 	{#if data.packages.length}

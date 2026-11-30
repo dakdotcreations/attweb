@@ -123,6 +123,7 @@ model Media {
   siteOgImage      SiteSettings[]        @relation("SiteOgImage")
   institutionLogos PartnerInstitution[]  @relation("InstitutionLogo")
   medicalLogos     MedicalPartner[]      @relation("MedicalPartnerLogo")
+  topSpotImages    TopSpot[]             @relation("TopSpotImage")
   airlineLogos     Airline[]             @relation("AirlineLogo")
   teamPhotos       TeamMember[]          @relation("TeamPhoto")
   createdAt        DateTime              @default(now())
@@ -190,6 +191,8 @@ model TourPackage {
   durationDays    Int
   durationNights  Int?
   location        String?
+  /// TOUR = trip or holiday; EVENT = a dated event (e.g. a medical camp) with its own homepage section.
+  kind            PackageKind           @default(TOUR)
   /// Set = a scheduled trip departing on this date: the page shows a booking form instead of the inquiry form.
   startDate       DateTime?             @db.Date
   /// Scheduled trips only: the booking form closes from this date (Kampala time). Null = open until departure.
@@ -215,7 +218,20 @@ model TourPackage {
 
   @@index([status, featured, sortOrder])
   @@index([startDate])
+  @@index([kind, status])
   @@map("tour_package")
+}
+
+enum PackageKind {
+  TOUR
+  EVENT
+}
+
+/// Price level of one price option: Classic (entry), Comfort (upgraded), Gold (premium).
+enum PriceTier {
+  CLASSIC
+  COMFORT
+  GOLD
 }
 
 /// Service tags on a package.
@@ -237,6 +253,8 @@ model PackagePrice {
   package     TourPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
   /// e.g. "Per person (2 pax)", "Group of 6+"
   label       String
+  /// Null = no tier (shown without a badge)
+  tier        PriceTier?
   /// Whole Uganda shillings
   amountUGX   Int?
   /// Whole US dollars
@@ -619,4 +637,24 @@ model Booking {
   @@index([status, createdAt])
   @@index([email])
   @@map("booking")
+}
+
+/// Homepage "Most visited" places (Source of the Nile, Bwindi, ...). Shown when published.
+model TopSpot {
+  id        String        @id @default(cuid())
+  name      String
+  /// e.g. "Western Uganda", "Jinja"
+  location  String?
+  summary   String        @default("")
+  /// Optional internal link, e.g. /services/guided-wildlife-safaris or /tours/some-trip
+  linkUrl   String?
+  imageId   String?
+  image     Media?        @relation("TopSpotImage", fields: [imageId], references: [id], onDelete: SetNull)
+  status    PublishStatus @default(DRAFT)
+  sortOrder Int           @default(0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, sortOrder])
+  @@map("top_spot")
 }

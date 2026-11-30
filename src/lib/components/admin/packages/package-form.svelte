@@ -12,6 +12,9 @@
 	import * as Card from '#lib/components/ui/card/index.js';
 	import { Checkbox } from '#lib/components/ui/checkbox/index.js';
 	import * as Field from '#lib/components/ui/field/index.js';
+	import * as Select from '#lib/components/ui/select/index.js';
+	import { PACKAGE_KINDS, packageKindMeta, type PackageKind } from '#lib/packages.js';
+	import ShapesIcon from '@lucide/svelte/icons/shapes';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Label } from '#lib/components/ui/label/index.js';
 	import { Switch } from '#lib/components/ui/switch/index.js';
@@ -42,6 +45,7 @@
 		durationDays: number;
 		durationNights: number | null;
 		location: string | null;
+		kind: PackageKind;
 		startDate: Date | null;
 		bookingsCloseAt: Date | null;
 		featured: boolean;
@@ -84,6 +88,7 @@
 		durationDays: p?.durationDays ?? 1,
 		durationNights: p?.durationNights ?? null,
 		location: p?.location ?? '',
+		kind: p?.kind ?? ('TOUR' as PackageKind),
 		startDate: toDateInputValue(p?.startDate),
 		bookingsCloseAt: toDateInputValue(p?.bookingsCloseAt),
 		featured: p?.featured ?? false,
@@ -93,8 +98,9 @@
 		seoDescription: p?.seoDescription ?? '',
 		coverImage: p?.coverImage ?? null,
 		serviceIds: p?.serviceIds ?? [],
-		prices: (p?.prices ?? []).map(({ label, amountUGX, amountUSD, isFromPrice }) => ({
+		prices: (p?.prices ?? []).map(({ label, tier, amountUGX, amountUSD, isFromPrice }) => ({
 			label,
+			tier,
 			amountUGX,
 			amountUSD,
 			isFromPrice
@@ -106,7 +112,12 @@
 	});
 
 	// A package with a departure date is a scheduled trip: its page takes bookings, not inquiries.
-	let scheduled = $state(!!p?.startDate);
+	// Events always have a date, so they are always scheduled.
+	let scheduled = $state(!!p?.startDate || p?.kind === 'EVENT');
+	const isEvent = $derived(values.kind === 'EVENT');
+	$effect(() => {
+		if (isEvent) scheduled = true;
+	});
 
 	const form = new JsonForm<PackageInput>(() => {
 		const { coverImage, gallery, startDate, bookingsCloseAt, ...rest } = values;
@@ -208,7 +219,10 @@
 		<Card.Root>
 			<Card.Header>
 				<Card.Title>Pricing</Card.Title>
-				<Card.Description>Enter UGX and/or USD for each tier. Visitors see the currency for their location.</Card.Description>
+				<Card.Description>
+					Every price is per person. Give each option a tier (Classic, Comfort or Gold) and enter UGX and/or USD; visitors see the
+					currency for their location.
+				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<PriceTiersField bind:value={values.prices} {errors} />
@@ -285,31 +299,49 @@
 			</Field.Field>
 		</PublishFields>
 
+		<Card.Root>
+			<Card.Header>
+				<Card.Title class="flex items-center gap-2"><ShapesIcon class="size-4" />Type</Card.Title>
+				<Card.Description>{packageKindMeta[values.kind].description}</Card.Description>
+			</Card.Header>
+			<Card.Content>
+				<Select.Root type="single" bind:value={values.kind}>
+					<Select.Trigger id="kind" class="w-full" aria-label="Type">{packageKindMeta[values.kind].label}</Select.Trigger>
+					<Select.Content>
+						{#each PACKAGE_KINDS as k (k)}<Select.Item value={k} label={packageKindMeta[k].label} />{/each}
+					</Select.Content>
+				</Select.Root>
+			</Card.Content>
+		</Card.Root>
+
 		<Card.Root class={scheduled ? 'ring-primary/40 ring-2' : undefined}>
 			<Card.Header>
 				<Card.Title class="flex items-center gap-2">
-					<TicketIcon class="size-4" />Scheduled trip
+					<TicketIcon class="size-4" />{isEvent ? 'Event date' : 'Scheduled trip'}
 					{#if scheduled}<TripStateBadge startDate={schedule.startDate} bookingsCloseAt={schedule.bookingsCloseAt} />{/if}
 				</Card.Title>
 				<Card.Description>
-					A trip on a set date. Its page shows a booking form (email required, for trip updates) instead of the inquiry form.
+					{isEvent ? 'The event takes registrations' : 'A trip on a set date. Its page shows a booking form'} (email required, for updates)
+					instead of the inquiry form.
 				</Card.Description>
 			</Card.Header>
 			<Card.Content>
 				<Field.Group>
-					<Field.Field orientation="horizontal">
-						<Switch id="scheduled" bind:checked={scheduled} />
-						<Field.Label for="scheduled" class="font-normal">Takes bookings for a set date</Field.Label>
-					</Field.Field>
+					{#if !isEvent}
+						<Field.Field orientation="horizontal">
+							<Switch id="scheduled" bind:checked={scheduled} />
+							<Field.Label for="scheduled" class="font-normal">Takes bookings for a set date</Field.Label>
+						</Field.Field>
+					{/if}
 					{#if scheduled}
 						<Field.Field data-invalid={errors.startDate ? true : undefined}>
-							<Field.Label for="startDate"><CalendarDaysIcon />Departure date</Field.Label>
+							<Field.Label for="startDate"><CalendarDaysIcon />{isEvent ? 'Event date' : 'Departure date'}</Field.Label>
 							<Input id="startDate" type="date" bind:value={values.startDate} aria-invalid={errors.startDate ? true : undefined} />
-							{#if returnDate}<Field.Description>Returns {formatDateOnly(returnDate)} ({values.durationDays} days).</Field.Description>{/if}
+							{#if returnDate}<Field.Description>{isEvent ? 'Ends' : 'Returns'} {formatDateOnly(returnDate)} ({values.durationDays} days).</Field.Description>{/if}
 							{#if errors.startDate}<Field.Error>{errors.startDate}</Field.Error>{/if}
 						</Field.Field>
 						<Field.Field data-invalid={errors.bookingsCloseAt ? true : undefined}>
-							<Field.Label for="bookingsCloseAt"><CalendarXIcon />Bookings close on</Field.Label>
+							<Field.Label for="bookingsCloseAt"><CalendarXIcon />{isEvent ? 'Registration closes on' : 'Bookings close on'}</Field.Label>
 							<Input
 								id="bookingsCloseAt"
 								type="date"
