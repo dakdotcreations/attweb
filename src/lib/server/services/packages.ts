@@ -22,6 +22,7 @@ export async function listPackages(params: { serviceId?: string; q?: string } = 
 			featured: true,
 			durationDays: true,
 			durationNights: true,
+			kind: true,
 			startDate: true,
 			bookingsCloseAt: true,
 			updatedAt: true,
@@ -157,13 +158,17 @@ export async function listPublishedPackages(
 		serviceSlug?: string;
 		/** trips: upcoming scheduled trips only, soonest first. regular: packages without a date. */
 		schedule?: 'trips' | 'regular';
+		/** Tours or events only (default: both) */
+		kind?: 'TOUR' | 'EVENT';
 	} = {}
 ) {
-	const trips = params.schedule === 'trips';
+	// Events are listed by date, like trips.
+	const trips = params.schedule === 'trips' || params.kind === 'EVENT';
 	const packages = await db.tourPackage.findMany({
 		where: {
 			status: 'PUBLISHED',
-			...(trips
+			...(params.kind ? { kind: params.kind } : {}),
+			...(params.schedule === 'trips'
 				? { startDate: { gt: todayDateOnly() } }
 				: params.schedule === 'regular'
 					? { startDate: null }
@@ -182,6 +187,7 @@ export async function listPublishedPackages(
 			durationDays: true,
 			durationNights: true,
 			location: true,
+			kind: true,
 			startDate: true,
 			bookingsCloseAt: true,
 			coverImage: { select: { url: true, thumbUrl: true, alt: true } },
@@ -218,6 +224,7 @@ export async function getPublicPackage(slug: string) {
 			durationDays: true,
 			durationNights: true,
 			location: true,
+			kind: true,
 			startDate: true,
 			bookingsCloseAt: true,
 			seoTitle: true,
@@ -228,7 +235,7 @@ export async function getPublicPackage(slug: string) {
 				where: { service: { status: 'PUBLISHED' } },
 				select: { service: { select: { id: true, name: true, slug: true } } }
 			},
-			prices: { orderBy: { sortOrder: 'asc' }, select: { id: true, label: true, amountUGX: true, amountUSD: true, isFromPrice: true } },
+			prices: { orderBy: { sortOrder: 'asc' }, select: { id: true, label: true, tier: true, amountUGX: true, amountUSD: true, isFromPrice: true } },
 			highlights: { orderBy: { sortOrder: 'asc' }, select: { text: true } },
 			inclusions: { orderBy: { sortOrder: 'asc' }, select: { text: true } },
 			exclusions: { orderBy: { sortOrder: 'asc' }, select: { text: true } },
@@ -257,9 +264,9 @@ export async function getPublicPackage(slug: string) {
 	};
 }
 
-/** How many upcoming scheduled trips are published (homepage "show all"). */
-export function countUpcomingTrips() {
-	return db.tourPackage.count({ where: { status: 'PUBLISHED', startDate: { gt: todayDateOnly() } } });
+/** How many upcoming scheduled tours (or events) are published (homepage "show all"). */
+export function countUpcomingTrips(kind: 'TOUR' | 'EVENT' = 'TOUR') {
+	return db.tourPackage.count({ where: { status: 'PUBLISHED', kind, startDate: { gt: todayDateOnly() } } });
 }
 
 /** Other published packages sharing a service with this one (falls back to any). */

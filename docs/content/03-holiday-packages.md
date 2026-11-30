@@ -55,19 +55,24 @@ Every package can be adjusted for your dates, budget and group size. For a fully
 **Slug:** `twende-mombasa-festive-trip`
 **Location:** Nairobi, Mombasa, Diani & Wasini, Kenya
 **Duration:** 5 days / 4 nights (3 hotel nights)
+**Type:** Tour
+**Scheduled trip:** Yes. Departure date 30 December 2026; "Bookings close on" is optional `[confirm]`
 **Featured:** Yes
 **Services:** Holiday Packages
 
 **Summary:**
 See in the New Year on the Kenyan coast. SGR train, Diani Beach, Fort Jesus, swimming with dolphins at Kisite Marine Park, Wasini Island and the Nairobi Giraffe Centre, all in one group trip.
 
-**Prices** (from the flyer)
+**Prices** (Classic rows from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Early bird, per person | 1,400,000 | | ✅ |
-| Standard, per person | 1,800,000 | | |
-| Booking deposit (secures your seat) | 600,000 | | |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Early bird, per person sharing | 1,400,000 | | ✅ |
+| Classic | Per person sharing | 1,800,000 | | |
+| Comfort | Per person sharing | 2,350,000 | | |
+| Gold | Per person sharing | 3,150,000 | | |
+
+The UGX 600,000 booking deposit is not a price: it is in the description.
 
 **SEO title:** Twende Mombasa New Year Trip 2026–2027 from Kampala | Altura
 **SEO description:** Mombasa, Diani, Wasini and Kisite over New Year, 30 Dec to 3 Jan. SGR train, hotel, activities and transfers from UGX 1.4m early bird.
@@ -118,20 +123,25 @@ Everything is taken care of: transport, transfers, SGR tickets, hotel with break
 **Slug:** `december-zanzibar-trip`
 **Location:** Zanzibar, Tanzania
 **Duration:** 9 days / 8 nights
+**Type:** Tour
+**Scheduled trip:** Yes. Departure date 26 December 2026; "Bookings close on" is optional `[confirm]`
 **Featured:** Yes
 **Services:** Holiday Packages
 
 **Summary:**
 Spend the festive season on Zanzibar Island with flights, hotel, all meals, water sports, tours and photography included. A complete island holiday for singles, couples and friends.
 
-**Prices** (from the flyer)
+**Prices** (Classic rows from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Early bird, per person | 3,000,000 | | ✅ |
-| Standard, per person | 3,500,000 | | |
-| Couple (2 people) | 6,000,000 | | |
-| Booking deposit | 500,000 | | |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Early bird, per person sharing | 3,000,000 | | ✅ |
+| Classic | Per person sharing | 3,500,000 | | |
+| Classic | Couples, per person (UGX 6m for two) | 3,000,000 | | |
+| Comfort | Per person sharing | 4,550,000 | | |
+| Gold | Per person sharing | 6,100,000 | | |
+
+The UGX 500,000 booking deposit is not a price: it is in the description.
 
 **SEO title:** December Zanzibar Trip from Kampala, Flights Included | Altura
 **SEO description:** Festive Zanzibar holiday, 26 Dec to 3 Jan. Air ticket, hotel, all meals, water sports and tours included. From UGX 3m early bird.

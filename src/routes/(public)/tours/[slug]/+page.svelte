@@ -10,6 +10,8 @@
 	import { reveal } from '#lib/components/public/reveal.js';
 	import WhatsAppButton from '#lib/components/public/whatsapp-button.svelte';
 	import { lastBookingDay, tripEndDate, tripState } from '#lib/bookings.js';
+	import { cn } from '#lib/utils.js';
+	import { priceTierMeta, type PriceTier } from '#lib/packages.js';
 	import { formatDateOnly, formatDuration, formatMoney } from '#lib/format.js';
 	import CalendarDaysIcon from '@lucide/svelte/icons/calendar-days';
 	import { useGsap } from '#lib/hooks/UseGsap.svelte.js';
@@ -27,18 +29,24 @@
 	const duration = $derived(formatDuration(pkg.durationDays, pkg.durationNights));
 	// A package with a start date is a scheduled trip: book a place instead of inquiring.
 	const tripStatus = $derived(tripState(pkg));
+	const isEvent = $derived(pkg.kind === 'EVENT');
+	const noun = $derived(isEvent ? 'event' : 'trip');
 	const departs = $derived(pkg.startDate ? formatDateOnly(pkg.startDate) : null);
 	const returns = $derived(pkg.startDate && pkg.durationDays > 1 ? formatDateOnly(tripEndDate(pkg.startDate, pkg.durationDays)) : null);
 	const lastDay = $derived(tripStatus === 'OPEN' ? formatDateOnly(lastBookingDay(pkg)) : null);
-	const cta = $derived(tripStatus === 'OPEN' ? 'Book now' : tripStatus ? 'Ask about the next date' : 'Inquire now');
+	const cta = $derived(
+		tripStatus === 'OPEN' ? (isEvent ? 'Register now' : 'Book now') : tripStatus ? 'Ask about the next date' : 'Inquire now'
+	);
 	const whatsappMessage = $derived(
 		departs
-			? `Hi Altura, I'm interested in "${pkg.title}" departing ${departs}.`
+			? `Hi Altura, I'm interested in "${pkg.title}" ${isEvent ? 'on' : 'departing'} ${departs}.`
 			: `Hi Altura, I'm interested in "${pkg.title}". Could you share more details?`
 	);
 	const bookingOptions = $derived(
-		pkg.prices.map((p) => ({ id: p.id, label: p.label, price: amount(p).main }))
+		pkg.prices.map((p) => ({ id: p.id, label: p.tier ? `${priceTierMeta[p.tier].label} · ${p.label}` : p.label, price: amount(p).main }))
 	);
+	/** Tiers on offer, in Classic → Gold order */
+	const tiers = $derived((['CLASSIC', 'COMFORT', 'GOLD'] as const).filter((t) => pkg.prices.some((p) => p.tier === t)));
 	const metaTitle = $derived(pkg.seoTitle || `${pkg.title} | ${data.site.companyName}`);
 	const metaDescription = $derived(pkg.seoDescription || pkg.summary);
 
@@ -54,7 +62,7 @@
 	const jsonLd = $derived(
 		JSON.stringify({
 			'@context': 'https://schema.org',
-			'@type': 'TouristTrip',
+			'@type': isEvent ? 'Event' : 'TouristTrip',
 			name: pkg.title,
 			description: metaDescription || undefined,
 			image: pkg.coverImage?.url,
@@ -96,6 +104,17 @@
 	);
 </script>
 
+{#snippet tierChip(tier: PriceTier)}
+	<span
+		class={cn(
+			'mr-2 inline-flex rounded-full px-2.5 py-0.5 align-middle text-[0.7rem] font-extrabold tracking-[0.12em] uppercase',
+			tier === 'GOLD' ? 'bg-gold-500 text-forest-950' : tier === 'COMFORT' ? 'bg-forest-800 text-paper' : 'bg-forest-100 text-forest-800'
+		)}
+	>
+		{priceTierMeta[tier].label}
+	</span>
+{/snippet}
+
 <Seo
 	site={data.site}
 	title={metaTitle}
@@ -125,7 +144,7 @@
 			<ol class="flex flex-wrap items-center gap-2">
 				<li><a href="/" class="hover:text-gold-300">Home</a></li>
 				<li aria-hidden="true">/</li>
-				<li><a href="/tours" class="hover:text-gold-300">Tours</a></li>
+				<li><a href={isEvent ? '/tours#events' : '/tours'} class="hover:text-gold-300">{isEvent ? 'Events' : 'Tours'}</a></li>
 			</ol>
 		</nav>
 		{#if pkg.services.length}
@@ -221,7 +240,7 @@
 						<thead class="bg-forest-950 text-paper">
 							<tr>
 								<th scope="col" class="px-6 py-4 font-bold">Option</th>
-								<th scope="col" class="px-6 py-4 text-right font-bold">Price</th>
+								<th scope="col" class="px-6 py-4 text-right font-bold">Per person</th>
 							</tr>
 						</thead>
 						<tbody class="divide-forest-900/10 divide-y">
@@ -229,6 +248,7 @@
 								{@const a = amount(price)}
 								<tr>
 									<th scope="row" class="text-ink px-6 py-4 font-semibold">
+										{#if price.tier}{@render tierChip(price.tier)}{/if}
 										{price.label}
 										{#if price.isFromPrice}<span class="bg-forest-100 text-forest-800 ml-2 rounded-full px-2 py-0.5 text-xs font-bold">Starting price</span>{/if}
 									</th>
@@ -242,7 +262,7 @@
 					</table>
 				</div>
 				<p class="text-ink/60 mt-3 text-sm">
-					{tripStatus ? 'Prices are per the option you choose when booking. We confirm the final amount with you by email.' : 'Prices can be tailored to your dates, group size and choice of lodges. Ask us for a quote.'}
+					{tripStatus ? `Prices are per person, for the option you choose when ${isEvent ? 'registering' : 'booking'}. We confirm the final amount with you by email.` : 'Prices are per person and can be tailored to your dates, group size and choice of lodges. Ask us for a quote.'}
 				</p>
 			</section>
 		{/if}
@@ -265,12 +285,18 @@
 
 		<section id="inquire" aria-labelledby="inquire-title" class="scroll-mt-28">
 			{#if tripStatus === 'OPEN'}
-				<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">Book your place</h2>
-				<p class="text-ink/70 mt-3">This trip departs on {departs}. Reserve your place now and we'll confirm it by email.</p>
+				<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">
+					{isEvent ? 'Register' : 'Book your place'}
+				</h2>
+				<p class="text-ink/70 mt-3">
+					{isEvent ? `This event takes place on ${departs}. Register now` : `This trip departs on ${departs}. Reserve your place now`} and we'll
+					confirm it by email.
+				</p>
 				<div class="mt-8">
 					<BookingForm
 						tripTitle={pkg.title}
 						departs={departs!}
+						event={isEvent}
 						{lastDay}
 						options={bookingOptions}
 						whatsappNumber={data.site.whatsappNumber}
@@ -282,13 +308,13 @@
 				</div>
 			{:else if tripStatus}
 				<h2 id="inquire-title" class="font-display text-forest-950 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">
-					{tripStatus === 'DEPARTED' ? 'This trip has departed' : 'Bookings are closed'}
+					{tripStatus === 'DEPARTED' ? (isEvent ? 'This event has taken place' : 'This trip has departed') : isEvent ? 'Registration is closed' : 'Bookings are closed'}
 				</h2>
 				<div class="mt-8 rounded-md bg-white p-7 ring-1 ring-forest-950/10">
 					<p class="text-ink/80">
 						{tripStatus === 'DEPARTED'
-							? `${pkg.title} departed on ${departs}.`
-							: `Bookings for ${pkg.title} (${departs}) have closed.`}
+							? `${pkg.title} ${isEvent ? 'took place' : 'departed'} on ${departs}.`
+							: `${isEvent ? 'Registration' : 'Bookings'} for ${pkg.title} (${departs}) ${isEvent ? 'has' : 'have'} closed.`}
 						Tell us you're interested and we'll let you know about the next date.
 					</p>
 					<div class="mt-6">
@@ -325,10 +351,10 @@
 			<dl class="mt-6 space-y-3 text-sm">
 				{#if departs}
 					<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-						<dt class="text-paper/60">Departs</dt><dd class="text-right font-semibold">{departs}</dd>
+						<dt class="text-paper/60">{isEvent ? 'Date' : 'Departs'}</dt><dd class="text-right font-semibold">{departs}</dd>
 					</div>
 					<div class="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
-						<dt class="text-paper/60">Bookings</dt>
+						<dt class="text-paper/60">{isEvent ? 'Registration' : 'Bookings'}</dt>
 						<dd class="text-right font-semibold">
 							{tripStatus === 'OPEN' ? `Open until ${lastDay}` : tripStatus === 'CLOSED' ? 'Closed' : 'Departed'}
 						</dd>
@@ -344,7 +370,10 @@
 				{/if}
 				{#if pkg.prices.length > 1}
 					<div class="flex items-center justify-between gap-4">
-						<dt class="text-paper/60">Options</dt><dd class="font-semibold">{pkg.prices.length} price tiers</dd>
+						<dt class="text-paper/60">Options</dt>
+						<dd class="text-right font-semibold">
+							{tiers.length ? tiers.map((t) => priceTierMeta[t].label).join(' · ') : `${pkg.prices.length} prices`}
+						</dd>
 					</div>
 				{/if}
 			</dl>
@@ -354,7 +383,7 @@
 				</a>
 				<WhatsAppButton number={data.site.whatsappNumber} message={whatsappMessage} size="lg" class="w-full" />
 			</div>
-			<p class="text-paper/55 mt-5 text-center text-xs">{tripStatus === 'OPEN' ? 'No payment online to book' : 'No payment needed to inquire'}</p>
+			<p class="text-paper/55 mt-5 text-center text-xs">{tripStatus === 'OPEN' ? `No payment online to ${isEvent ? 'register' : 'book'}` : 'No payment needed to inquire'}</p>
 		</div>
 	</aside>
 </div>

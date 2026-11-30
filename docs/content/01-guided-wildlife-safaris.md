@@ -50,90 +50,27 @@ Choose a package below or ask us to plan one from scratch. Send an inquiry or me
 
 ---
 
-## PACKAGE 1: Uganda Classic Safari
-
-**Title:** 6-Day Uganda Classic Safari: Murchison Falls & Queen Elizabeth
-**Slug:** `uganda-classic-safari-murchison-queen-elizabeth`
-**Location:** Murchison Falls & Queen Elizabeth National Parks, Uganda
-**Duration:** 6 days / 5 nights
-**Featured:** Yes
-**Services:** Guided Wildlife Safaris
-
-**Summary:**
-Uganda's two great savannah parks in one trip: rhino tracking at Ziwa, the mighty Murchison Falls, Nile game drives, and the Kazinga Channel boat cruise in Queen Elizabeth.
-
-**Prices** `[confirm]`
-
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (2 travellers), mid-range lodges | | 1,650 | ✅ |
-| Per person sharing (4+ travellers) | | 1,390 | |
-| Single traveller supplement | | 380 | |
-
-**SEO title:** 6-Day Uganda Safari: Murchison Falls & Queen Elizabeth | Altura
-**SEO description:** See lions, elephants, rhinos and the Murchison Falls on a 6-day guided Uganda safari with boat cruises, game drives and comfortable lodges.
-
-### Description
-
-This is the safari most first-time visitors to Uganda dream of. In six days you'll travel from the rhino plains of Ziwa to the roaring Murchison Falls, then south-west through the heart of the country to Queen Elizabeth National Park.
-
-On the way north you stop at **Ziwa Rhino Sanctuary** to track southern white rhino on foot with a ranger. In **Murchison Falls National Park** you take morning game drives on the northern bank, home to Rothschild's giraffe, elephant, lion, buffalo and Uganda kob. In the afternoon a boat trip on the Nile brings you close to hippos and crocodiles before you hike to the **top of the falls**, where the whole river forces itself through a gap just seven metres wide.
-
-The route then takes you south past tea estates and crater lakes to **Queen Elizabeth National Park**. Here you'll cruise the **Kazinga Channel**, which has one of the highest concentrations of hippos in Africa. If time allows, you'll also search for the famous **tree-climbing lions of Ishasha**.
-
-Your private driver-guide sets the pace. Want to linger at a sighting or stop for photographs? Just ask.
-
-### Highlights
-- Track southern white rhino on foot at Ziwa Rhino Sanctuary
-- Hike to the top of Murchison Falls, the world's most powerful waterfall for its width
-- Nile boat cruise to the foot of the falls among hippos and crocodiles
-- Game drives for lion, elephant, giraffe and buffalo on the Murchison plains
-- Kazinga Channel boat cruise in Queen Elizabeth National Park
-- Chance to see the tree-climbing lions of Ishasha
-- Private 4x4 safari vehicle with pop-up roof
-
-### Inclusions
-- Private English-speaking driver-guide throughout
-- 4x4 safari vehicle with pop-up roof and fuel
-- 5 nights' accommodation in mid-range safari lodges
-- Full board meals on safari (breakfast, lunch, dinner)
-- Park entry fees for Murchison Falls and Queen Elizabeth National Parks
-- Rhino tracking at Ziwa Rhino Sanctuary
-- Nile boat cruise and Kazinga Channel boat cruise
-- Top of the Falls visit
-- Bottled drinking water in the vehicle
-- Entebbe or Kampala pick-up and drop-off
-
-### Exclusions
-- International flights
-- Uganda visa (we can help with the e-visa)
-- Travel insurance
-- Alcoholic and soft drinks at lodges
-- Tips for guides and lodge staff
-- Optional activities (chimpanzee tracking, nature walks, hot-air balloon)
-- Personal expenses
-
----
-
-## PACKAGE 2: Best of Tanzania Safari
+## PACKAGE 1: Best of Tanzania Safari
 
 **Title:** 8-Day Best of Tanzania: Serengeti, Ngorongoro & Zanzibar
 **Slug:** `best-of-tanzania-safari-zanzibar`
 **Location:** Tarangire, Serengeti, Ngorongoro & Zanzibar, Tanzania
 **Duration:** 8 days / 7 nights
+**Type:** Tour
+**Scheduled trip:** No (inquiry form)
 **Featured:** Yes
 **Services:** Guided Wildlife Safaris, Holiday Packages
 
 **Summary:**
 Tanzania's greatest safari circuit in one journey: Tarangire's elephants, the endless Serengeti plains and the Ngorongoro Crater, finished with white-sand days on Zanzibar Island.
 
-**Prices** `[confirm: the flyer has no price]`
+**Prices** `[confirm: the flyer has no price, so all three tiers are suggestions]`
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing (2 travellers) | | 3,250 | ✅ |
-| Per person sharing (4+ travellers) | | 2,850 | |
-| East African residents, per person sharing | 9,500,000 | | |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person sharing | | 3,250 | ✅ |
+| Comfort | Per person sharing | | 4,250 | |
+| Gold | Per person sharing | | 5,700 | |
 
 **SEO title:** 8-Day Best of Tanzania Safari & Zanzibar | Altura Tours
 **SEO description:** Serengeti, Ngorongoro Crater, Tarangire and Zanzibar in one guided 8-day trip. Big Five game drives, then a beach finish. Enquire with Altura.
@@ -174,6 +111,60 @@ Want more? We can add **Nyerere National Park (Selous)**, with its boat safaris 
 - Drinks at lodges and hotels
 - Tips and gratuities
 - Optional activities (hot-air balloon safari, Zanzibar excursions)
+- Personal expenses
+
+---
+
+## PACKAGE 2: Nairobi City Tour
+
+**Title:** Nairobi City Tour: Giraffes, Baby Elephants & the Skyline
+**Slug:** `nairobi-city-tour`
+**Location:** Nairobi, Kenya
+**Duration:** 1 day
+**Type:** Tour
+**Scheduled trip:** No (daily departures; inquiry form)
+**Featured:** No
+**Services:** Guided Wildlife Safaris, Holiday Packages
+
+**Summary:**
+A full-day small-group tour of Nairobi: game viewing against the city skyline in Nairobi National Park, the Giraffe Centre and the Sheldrick baby elephant orphanage, with lunch and park fees included.
+
+**Prices** (Classic from the flyer; Comfort and Gold `[confirm]`)
+
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person, small group | | 96 | ✅ |
+| Comfort | Per person, private vehicle (2+ people) | | 125 | |
+| Gold | Per person, private vehicle and guide, premium lunch | | 170 | |
+
+**SEO title:** Nairobi City Tour: Giraffe Centre & Elephant Orphanage | Altura
+**SEO description:** Full-day small-group Nairobi tour: Nairobi National Park, Giraffe Centre and Sheldrick elephant orphanage. Pickup, guide, lunch and park fees included. USD 96.
+
+### Description
+
+Nairobi is the only capital city in the world with a national park on its doorstep, and this full-day tour shows you the best of it.
+
+Start in **Nairobi National Park**, where giraffes, zebras, buffalo and rhinos graze with the city's skyscrapers on the horizon. Then meet the orphaned baby elephants at the **Sheldrick Wildlife Trust** during their morning feed, and hand-feed endangered Rothschild's giraffes at the **Giraffe Centre**. After lunch, the tour ends with a drive through the city and its skyline.
+
+Tours run **daily** in small groups, with hotel pickup and drop-off. It's an easy add-on to a Mombasa holiday or a business trip to Nairobi.
+
+### Highlights
+- Game viewing with the city skyline behind it, in Nairobi National Park
+- Baby elephant feeding at the Sheldrick elephant orphanage
+- Hand-feed giraffes at the Giraffe Centre
+- Nairobi city and skyline tour
+- Small groups, daily departures
+
+### Inclusions
+- Hotel pickup and drop-off in Nairobi
+- Professional guide
+- Lunch
+- Park and entrance fees
+
+### Exclusions
+- Flights and accommodation in Nairobi
+- Drinks
+- Tips
 - Personal expenses
 
 ---
@@ -257,4 +248,4 @@ There's no bad month to visit. The wet months just mean muddier roads and a rain
 
 ## Ready to plan your safari?
 
-Our [Uganda Classic Safari](/tours/uganda-classic-safari-murchison-queen-elizabeth) covers Murchison Falls and Queen Elizabeth in six days, and every itinerary can be adjusted to your dates, budget and interests. Send us an inquiry or message us on WhatsApp, and our Kampala team will put together a no-obligation proposal.
+We plan Uganda safaris around your dates, budget and interests, from a few days in Murchison Falls to a full circuit with Queen Elizabeth and Bwindi. Heading further afield? Our [Best of Tanzania](/tours/best-of-tanzania-safari-zanzibar) safari covers the Serengeti, Ngorongoro and Zanzibar. Send us an inquiry or message us on WhatsApp, and our Kampala team will put together a no-obligation proposal.

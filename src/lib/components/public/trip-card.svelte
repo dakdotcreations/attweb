@@ -1,5 +1,5 @@
 <!--
-	A scheduled trip (fixed departure date) on dark forest ground. A calendar tile carries the date,
+	A scheduled trip (fixed departure date) or an event on dark forest ground. A calendar tile carries the date,
 	and the footer says whether bookings are open and until when.
 	feature: one trip on its own, photo beside the details. card: two or more, in a row or grid.
 -->
@@ -11,6 +11,8 @@
 		durationDays: number;
 		durationNights: number | null;
 		location: string | null;
+		/** EVENT: "Register" wording instead of "Book" */
+		kind?: 'TOUR' | 'EVENT';
 		startDate: Date | string | null;
 		bookingsCloseAt: Date | string | null;
 		coverImage: { url: string; thumbUrl: string; alt: string } | null;
@@ -60,8 +62,17 @@
 	const countdown = $derived(daysAway === 1 ? 'Tomorrow' : daysAway > 1 && daysAway <= 60 ? `In ${daysAway} days` : null);
 	const duration = $derived(formatDuration(trip.durationDays, trip.durationNights));
 	const src = $derived(trip.coverImage ? (variant === 'feature' || size === 'lg' ? trip.coverImage.url : trip.coverImage.thumbUrl) : null);
+	const isEvent = $derived(trip.kind === 'EVENT');
 	const status = $derived(
-		tState === 'OPEN' ? (lastDay ? `Book by ${formatDateOnly(lastDay)}` : 'Bookings open') : 'Bookings closed'
+		tState === 'OPEN'
+			? lastDay
+				? `${isEvent ? 'Register' : 'Book'} by ${formatDateOnly(lastDay)}`
+				: isEvent
+					? 'Registration open'
+					: 'Bookings open'
+			: isEvent
+				? 'Registration closed'
+				: 'Bookings closed'
 	);
 </script>
 
@@ -141,7 +152,7 @@
 						class="bg-gold-500 text-forest-950 group-hover:bg-gold-400 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-colors"
 						aria-hidden="true"
 					>
-						{tState === 'OPEN' ? 'Book your place' : 'View trip'}
+						{tState === 'OPEN' ? (isEvent ? 'Register now' : 'Book your place') : isEvent ? 'View event' : 'View trip'}
 						<ArrowRightIcon class="size-4" />
 					</span>
 				</div>

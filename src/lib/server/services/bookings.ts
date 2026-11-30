@@ -2,6 +2,7 @@
 // Public flow: spam checks → validation → trip still open? → save → notify team → receipt to customer.
 import { BETTER_AUTH_URL } from '$app/env/private';
 import { formatBookingNumber, todayDateOnly, tripState, type BookingStatus } from '#lib/bookings.js';
+import { priceTierMeta } from '#lib/packages.js';
 import { formatDateOnly, type Currency } from '#lib/format.js';
 import { whatsappLink } from '#lib/inquiries.js';
 import { publicBookingSchema } from '#lib/schemas/bookings.js';
@@ -54,7 +55,7 @@ export async function submitBooking(slug: string, form: FormData, ctx: { currenc
 			title: true,
 			startDate: true,
 			bookingsCloseAt: true,
-			prices: { select: { id: true, label: true } }
+			prices: { select: { id: true, label: true, tier: true } }
 		}
 	});
 	if (!trip?.startDate) return invalid(404, {}, 'This trip is no longer available.');
@@ -83,7 +84,8 @@ export async function submitBooking(slug: string, form: FormData, ctx: { currenc
 	}
 
 	// A price option is a preference: ignore one that doesn't belong to this trip.
-	const priceOption = trip.prices.find((p) => p.id === data.priceId)?.label ?? null;
+	const chosen = trip.prices.find((p) => p.id === data.priceId);
+	const priceOption = chosen ? (chosen.tier ? `${priceTierMeta[chosen.tier].label} · ${chosen.label}` : chosen.label) : null;
 	const booking = await db.booking.create({
 		data: {
 			packageId: trip.id,

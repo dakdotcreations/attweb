@@ -51,17 +51,21 @@ The two packages below show the kind of trip we create, and both can be upgraded
 **Slug:** `best-of-turkey-grand-tour`
 **Location:** Istanbul, Bursa, Izmir, Ephesus, Pamukkale, Konya & Cappadocia, Turkey
 **Duration:** 6 days / 5 nights *(the flyer lists 4 nights' accommodation, so confirm with the business)*
+**Type:** Tour
+**Scheduled trip:** No (inquiry form)
 **Featured:** Yes
 **Services:** Custom Luxury Itineraries, Holiday Packages
 
 **Summary:**
 Turkey's greatest sights in one sweeping journey: Istanbul's Hagia Sophia and the Bosphorus, ancient Ephesus, Pamukkale's white terraces and the fairy chimneys of Cappadocia.
 
-**Prices** (from the flyer)
+**Prices** (Classic from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person (land package; flights and visa extra) | | 1,850 | ✅ |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person sharing (land package; flights and visa extra) | | 1,850 | ✅ |
+| Comfort | Per person sharing (land package; flights and visa extra) | | 2,400 | |
+| Gold | Per person sharing (land package; flights and visa extra) | | 3,250 | |
 
 **SEO title:** Best of Turkey Grand Tour: Istanbul, Ephesus & Cappadocia | Altura
 **SEO description:** A guided tour of Istanbul, Bursa, Ephesus, Pamukkale, Konya and Cappadocia with a Bosphorus yacht tour and 4★ hotels. USD 1,850 per person.
@@ -114,17 +118,21 @@ We also provide the **invitation letter for your visa application** and can book
 **Slug:** `christmas-in-cape-town`
 **Location:** Cape Town, South Africa
 **Duration:** 4 days / 3 nights
+**Type:** Tour
+**Scheduled trip:** No (inquiry form)
 **Featured:** No
 **Services:** Custom Luxury Itineraries, Holiday Packages
 
 **Summary:**
 Christmas looks better from Cape Town. Ride the cable car up Table Mountain, stand at Cape Point where two oceans meet, and meet the penguins of Boulders Beach on this festive city escape.
 
-**Prices** (from the flyer)
+**Prices** (Classic from the flyer; Comfort and Gold `[confirm]`)
 
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Per person sharing | | 750 | ✅ |
+| Tier | Label | UGX | USD | From price |
+|---|---|---|---|---|
+| Classic | Per person sharing | | 750 | ✅ |
+| Comfort | Per person sharing | | 980 | |
+| Gold | Per person sharing | | 1,320 | |
 
 **SEO title:** Christmas in Cape Town: 4-Day Holiday Package | Altura Tours
 **SEO description:** 3 nights in a 4★ Cape Town hotel with breakfast, airport transfers and sightseeing at Table Mountain, Cape Point and Boulders Beach. From USD 750 pp.

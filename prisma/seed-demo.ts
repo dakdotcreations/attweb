@@ -2,7 +2,8 @@
 // testimonials, blog posts, partners, inquiries and bookings. Run with `pnpm db:seed:demo`.
 //
 // Safe to re-run: rows use fixed ids/slugs and are upserted; package child rows are replaced.
-// Trip dates are relative to today, so upcoming trips stay upcoming. No images are created
+// Packages are the ones on the company flyers, with their real dates (December 2026 / January 2027),
+// so once those dates pass the trips drop out of public listings. No images are created
 // (media needs Azure), so cards show the crane-mark placeholder.
 // Refuses to run against a non-local database unless DEMO_SEED_FORCE=1.
 import 'dotenv/config';
@@ -118,9 +119,11 @@ const services: { slug: string; name: string; summary: string; formType: FormTyp
 ];
 
 // ---------------------------------------------------------------------------
-// Packages: regular (inquiry) and scheduled trips (booking)
+// Packages: only the ones on the company flyers (docs/content). Every price is per person,
+// in tiers: Classic = the flyer price, Comfort and Gold = suggested upgrades (to confirm).
 // ---------------------------------------------------------------------------
 
+type Tier = 'CLASSIC' | 'COMFORT' | 'GOLD';
 type Pkg = {
 	slug: string;
 	title: string;
@@ -129,251 +132,249 @@ type Pkg = {
 	days: number;
 	nights: number | null;
 	services: string[];
+	kind?: 'TOUR' | 'EVENT';
 	featured?: boolean;
-	/** Scheduled trip: departs in N days, bookings close M days before (optional) */
-	departsIn?: number;
+	/** Scheduled trip or event date (YYYY-MM-DD), from the flyer */
+	date?: string;
+	/** Bookings/registration close N days before the date (optional) */
 	closesBefore?: number;
-	prices: { label: string; ugx: number | null; usd: number | null }[];
+	/** The first row is the "From" price */
+	prices: { tier: Tier; label: string; ugx: number | null; usd: number | null }[];
 	highlights: string[];
 	inclusions: string[];
 	exclusions: string[];
 	description: string;
 };
 
+/** Classic (flyer) price plus suggested Comfort (+30%) and Gold (+75%) rows, in USD. */
+const usdTiers = (classic: number, comfort: number, gold: number, label = 'Per person sharing'): Pkg['prices'] => [
+	{ tier: 'CLASSIC', label, ugx: null, usd: classic },
+	{ tier: 'COMFORT', label, ugx: null, usd: comfort },
+	{ tier: 'GOLD', label, ugx: null, usd: gold }
+];
+
 const packages: Pkg[] = [
 	{
-		slug: 'bwindi-gorilla-trek',
-		title: 'Bwindi Gorilla Trek',
-		summary: 'Three days in the Impenetrable Forest with a gorilla permit and a night at a forest lodge.',
-		location: 'Bwindi Impenetrable NP',
-		days: 3,
-		nights: 2,
-		services: ['gorilla-trekking'],
+		slug: 'turkey-expo-market-trip',
+		title: 'Turkey Expo & Market Trip',
+		summary: 'A complete trade trip to Istanbul: return air ticket, invitation letter, visa processing, expo registration, hotel, market visits and cargo arrangements.',
+		location: 'Istanbul, Turkey',
+		days: 5,
+		nights: 4,
+		services: ['corporate-travel', 'flights'],
 		featured: true,
-		prices: [
-			{ label: 'Per person (2 sharing)', ugx: 6_200_000, usd: 1_650 },
-			{ label: 'Solo traveller', ugx: 7_400_000, usd: 1_980 }
-		],
-		highlights: ['Track a habituated mountain gorilla family', 'Batwa community walk', 'Scenic drive through Kigezi highlands'],
-		inclusions: ['Gorilla permit', 'Full-board accommodation', '4x4 transport with driver-guide', 'Park entry fees'],
-		exclusions: ['International flights', 'Tips', 'Drinks'],
+		date: '2026-12-13',
+		closesBefore: 7,
+		prices: usdTiers(1_300, 1_700, 2_280, 'Per person sharing (flight included)'),
+		highlights: ['Expo registration arranged for you', 'Guided visit to the Turkey markets', 'Cargo arrangements for your goods', 'Farewell dinner on a Bosphorus cruise ship'],
+		inclusions: ['Invitation letter', 'International return air ticket', 'Expo registration', 'Hotel accommodation on bed and breakfast', 'Related airport transfers', 'Visit to the Turkey markets', 'Visa processing', 'Reliable cargo arrangements', 'Cruise ship farewell dinner'],
+		exclusions: ['Travel insurance', 'Visa fee', 'Anything not listed as included'],
 		description: p(
-			'Leave Kampala early for the drive south-west, stopping at the Equator. The next morning you meet the rangers at Buhoma and set off into the forest to find your gorilla family.',
-			'After an hour with the gorillas, return to the lodge for a relaxed evening before driving back to Kampala.'
+			'Five days in Istanbul for traders and business owners, from 13 to 17 December 2026. We handle the paperwork, the flights and the expo registration so you can focus on buying.',
+			'Visit the expo and the city’s wholesale markets with our coordinator, then let us arrange shipping for your goods. The trip ends with a farewell dinner cruise on the Bosphorus.'
 		)
 	},
 	{
-		slug: 'queen-elizabeth-safari',
-		title: 'Queen Elizabeth Safari',
-		summary: 'Tree-climbing lions, the Kazinga Channel boat cruise and chimpanzees in Kyambura Gorge.',
-		location: 'Queen Elizabeth NP',
-		days: 4,
-		nights: 3,
-		services: ['wildlife-safaris'],
-		featured: true,
-		prices: [{ label: 'Per person (2 sharing)', ugx: 3_900_000, usd: 1_050 }],
-		highlights: ['Kazinga Channel boat cruise', 'Ishasha tree-climbing lions', 'Kyambura Gorge chimp walk'],
-		inclusions: ['Accommodation', 'All meals', 'Game drives', 'Boat cruise', 'Park fees'],
-		exclusions: ['Chimp permit', 'Personal items'],
-		description: p('Uganda’s most visited park, with elephants, hippos and buffalo along the channel and lions in the fig trees of Ishasha.')
-	},
-	{
-		slug: 'murchison-falls-safari',
-		title: 'Murchison Falls Safari',
-		summary: 'Where the Nile squeezes through a 7-metre gorge: game drives, a boat trip and rhino tracking.',
-		location: 'Murchison Falls NP',
-		days: 3,
-		nights: 2,
-		services: ['wildlife-safaris'],
-		featured: true,
-		prices: [{ label: 'Per person (2 sharing)', ugx: 2_850_000, usd: 760 }],
-		highlights: ['Ziwa rhino tracking', 'Boat cruise to the bottom of the falls', 'Top of the Falls hike'],
-		inclusions: ['Accommodation', 'Meals', 'Transport', 'Boat cruise'],
-		exclusions: ['Drinks', 'Tips'],
-		description: p('Uganda’s largest park, rich in giraffes, elephants and lions, with the mighty falls as its centrepiece.')
-	},
-	{
-		slug: 'jinja-adventure',
-		title: 'Jinja Adventure Weekend',
-		summary: 'White-water rafting, a sunset cruise and the source of the Nile, an hour from Kampala.',
-		location: 'Jinja',
-		days: 2,
-		nights: 1,
-		services: ['wildlife-safaris', 'school-tours'],
-		prices: [{ label: 'Per person', ugx: 950_000, usd: 260 }],
-		highlights: ['Grade 5 rafting', 'Source of the Nile boat ride', 'Sunset cruise'],
-		inclusions: ['Rafting', 'Lunch', 'Riverside lodge', 'Transport'],
-		exclusions: ['Bungee jump', 'Dinner'],
-		description: p('The perfect short break: thrills on the river and calm evenings by the water.')
-	},
-	{
-		slug: 'mombasa-beach-holiday',
-		title: 'Mombasa Beach Holiday',
-		summary: 'Five nights on Diani Beach with flights from Entebbe and airport transfers.',
-		location: 'Mombasa, Kenya',
-		days: 6,
-		nights: 5,
-		services: ['holidays'],
-		featured: true,
-		prices: [
-			{ label: 'Per person (2 sharing)', ugx: 3_200_000, usd: 860 },
-			{ label: 'Child under 12', ugx: 1_600_000, usd: 430 }
-		],
-		highlights: ['Diani Beach resort', 'Old Town and Fort Jesus tour', 'Dhow sunset cruise'],
-		inclusions: ['Return flights', 'Half-board resort', 'Airport transfers'],
-		exclusions: ['Visa fees', 'Excursions not listed'],
-		description: p('White sand, Swahili food and warm Indian Ocean water, all arranged for you from Kampala.')
-	},
-	{
-		slug: 'dubai-city-break',
-		title: 'Dubai City Break',
-		summary: 'Four nights in Dubai with a desert safari, Burj Khalifa visit and visa included.',
-		location: 'Dubai, UAE',
-		days: 5,
-		nights: 4,
-		services: ['holidays', 'visa-assistance'],
-		featured: true,
-		prices: [{ label: 'Per person (2 sharing)', ugx: 5_400_000, usd: 1_450 }],
-		highlights: ['Desert safari with dinner', 'Burj Khalifa level 124', 'Dhow cruise in the Marina'],
-		inclusions: ['Return flights', 'UAE visa', '4-star hotel with breakfast', 'Transfers'],
-		exclusions: ['Lunches and dinners', 'Shopping'],
-		description: p('Skyscrapers, souks and the desert in one short trip.')
-	},
-	{
-		slug: 'kibale-chimpanzees',
-		title: 'Kibale Chimpanzee Tracking',
-		summary: 'Track chimpanzees in Kibale Forest and walk the Bigodi wetland.',
-		location: 'Kibale Forest NP',
-		days: 2,
-		nights: 1,
-		services: ['wildlife-safaris'],
-		prices: [{ label: 'Per person', ugx: 2_100_000, usd: 560 }],
-		highlights: ['Chimpanzee tracking', 'Bigodi swamp walk', 'Crater lakes viewpoint'],
-		inclusions: ['Chimp permit', 'Accommodation', 'Meals', 'Transport'],
-		exclusions: ['Tips'],
-		description: p('The primate capital of the world, with 13 species including our closest relatives.')
-	},
-	{
-		slug: 'zanzibar-escape',
-		title: 'Zanzibar Escape',
-		summary: 'Stone Town, spice farms and the beaches of Nungwi.',
+		slug: 'december-zanzibar-trip',
+		title: 'December Zanzibar Trip',
+		summary: 'The festive season on Zanzibar Island with flights, hotel, all meals, water sports, tours and photography included.',
 		location: 'Zanzibar, Tanzania',
+		days: 9,
+		nights: 8,
+		services: ['holidays'],
+		featured: true,
+		date: '2026-12-26',
+		closesBefore: 5,
+		prices: [
+			{ tier: 'CLASSIC', label: 'Early bird, per person sharing', ugx: 3_000_000, usd: null },
+			{ tier: 'CLASSIC', label: 'Per person sharing', ugx: 3_500_000, usd: null },
+			{ tier: 'CLASSIC', label: 'Couples, per person (UGX 6m for two)', ugx: 3_000_000, usd: null },
+			{ tier: 'COMFORT', label: 'Per person sharing', ugx: 4_550_000, usd: null },
+			{ tier: 'GOLD', label: 'Per person sharing', ugx: 6_100_000, usd: null }
+		],
+		highlights: ['New Year’s Eve on Zanzibar Island', 'Swim with sea turtles', 'Stone Town guided tour', 'Water sports and beach days', 'Professional photos and video of your trip'],
+		inclusions: ['Return air ticket', 'Airport–hotel–airport transfers', 'Hotel accommodation', 'Breakfast, lunch and dinner, plus fruits and drinks', 'Tours, activities and entrance fees', 'Water sports', 'Transport by car and boat', 'Tour guide', 'Government taxes', 'Photography and videography', 'Free Wi-Fi', 'Gifts from Zanzibar'],
+		exclusions: ['Travel insurance', 'Personal shopping', 'Tips'],
+		description: p(
+			'Celebrate the New Year on one of Africa’s most beautiful islands, from 26 December 2026 to 3 January 2027. Flights, hotel, all meals, tours and water sports are included.',
+			'Book early: the early-bird rate is UGX 3m per person and couples travel for UGX 6m. Secure your place with a UGX 500,000 booking deposit.'
+		)
+	},
+	{
+		slug: 'twende-mombasa-festive-trip',
+		title: 'Twende Mombasa: Festive Coast Trip',
+		summary: 'New Year on the Kenyan coast: SGR train, Diani Beach, Fort Jesus, dolphins at Kisite Marine Park, Wasini Island and the Nairobi Giraffe Centre.',
+		location: 'Nairobi, Mombasa, Diani & Wasini, Kenya',
+		days: 5,
+		nights: 4,
+		services: ['holidays'],
+		featured: true,
+		date: '2026-12-30',
+		prices: [
+			{ tier: 'CLASSIC', label: 'Early bird, per person sharing', ugx: 1_400_000, usd: null },
+			{ tier: 'CLASSIC', label: 'Per person sharing', ugx: 1_800_000, usd: null },
+			{ tier: 'COMFORT', label: 'Per person sharing', ugx: 2_350_000, usd: null },
+			{ tier: 'GOLD', label: 'Per person sharing', ugx: 3_150_000, usd: null }
+		],
+		highlights: ['Dolphin tour at Kisite-Mpunguti Marine Park', 'Dhow cruise to Wasini Island', 'Diani Beach', 'Fort Jesus and Mombasa Old Town', 'Giraffe Centre and Museum of Illusions, Nairobi', 'SGR train to the coast'],
+		inclusions: ['Transport and all transfers', 'SGR train tickets', '3 nights’ hotel with breakfast', 'Entry fees', 'Activity fees', 'Wi-Fi'],
+		exclusions: ['Lunch and dinner', 'Drinks and personal shopping', 'Travel insurance', 'Tips'],
+		description: p(
+			'Twende! A festive group trip from Kampala to the Kenyan coast, 30 December 2026 to 3 January 2027, with a stop in Nairobi on the way.',
+			'Secure your seat with a UGX 600,000 booking deposit. Early-bird places are limited.'
+		)
+	},
+	{
+		slug: 'best-of-turkey-grand-tour',
+		title: 'Best of Turkey Grand Tour',
+		summary: 'Istanbul, Bursa, Uludağ, Izmir, Ephesus, Kuşadası, Pamukkale, Konya and Cappadocia, with a Bosphorus yacht tour and 4★ hotels.',
+		location: 'Istanbul to Cappadocia, Turkey',
 		days: 6,
 		nights: 5,
 		services: ['holidays'],
-		prices: [{ label: 'Per person (2 sharing)', ugx: 4_100_000, usd: 1_100 }],
-		highlights: ['Stone Town walking tour', 'Spice farm visit', 'Nungwi beach resort'],
-		inclusions: ['Return flights', 'Hotels with breakfast', 'Transfers'],
-		exclusions: ['Visa on arrival', 'Lunches'],
-		description: p('Island life with history around every corner.')
-	},
-	// Scheduled trips (booking form)
-	{
-		slug: 'sipi-falls-weekend',
-		title: 'Sipi Falls Weekend',
-		summary: 'Waterfalls, coffee farms and cool mountain air on the slopes of Mount Elgon. Group departure.',
-		location: 'Kapchorwa',
-		days: 3,
-		nights: 2,
-		services: ['wildlife-safaris'],
-		departsIn: 14,
-		closesBefore: 4,
-		prices: [
-			{ label: 'Per person (sharing)', ugx: 850_000, usd: 230 },
-			{ label: 'Single room', ugx: 1_050_000, usd: 285 }
-		],
-		highlights: ['Hike to all three Sipi waterfalls', 'Coffee tour from bean to cup', 'Abseiling (optional)'],
-		inclusions: ['Coach from Kampala', 'Accommodation', 'All meals', 'Guided hikes'],
-		exclusions: ['Abseiling fee', 'Drinks'],
-		description: p('A fixed-date group weekend for anyone who wants to get out of the city. Meet new people and see Uganda’s most beautiful waterfalls.')
+		featured: true,
+		prices: usdTiers(1_850, 2_400, 3_250, 'Per person sharing (land package)'),
+		highlights: ['Bosphorus yacht tour', 'Hagia Sophia (Byzantine and Ottoman history)', 'Pamukkale’s white terraces', 'Cappadocia', 'Unlimited professional photography'],
+		inclusions: ['Invitation letter for visa purposes', 'Airport transfers in Istanbul', '4 nights in 4★ hotels', 'Bosphorus yacht tour', 'Unlimited professional photography', 'Istanbul shopping tour', 'Hagia Sophia tour'],
+		exclusions: ['Return air ticket', 'Visa fees'],
+		description: p('Turkey’s highlights in six days, from the mosques and bazaars of Istanbul to the ancient city of Ephesus, the terraces of Pamukkale and the fairy chimneys of Cappadocia.')
 	},
 	{
-		slug: 'murchison-christmas-safari',
-		title: 'Murchison Christmas Safari',
-		summary: 'Game drives, a boat cruise to the falls and Christmas dinner by the Nile.',
-		location: 'Murchison Falls NP',
+		slug: 'christmas-in-cape-town',
+		title: 'Christmas in Cape Town',
+		summary: '3 nights in a 4★ Cape Town hotel with breakfast, airport transfers and sightseeing at Table Mountain, Cape Point and Boulders Beach.',
+		location: 'Cape Town, South Africa',
 		days: 4,
 		nights: 3,
-		services: ['wildlife-safaris'],
-		departsIn: 26,
-		closesBefore: 6,
+		services: ['holidays'],
+		featured: true,
+		prices: usdTiers(750, 980, 1_320),
+		highlights: ['Table Mountain', 'Cape Point', 'Penguins at Boulders Beach', 'City lights and ocean views'],
+		inclusions: ['3 nights in a 4★ hotel', 'Breakfast', 'Airport transfers', 'Sightseeing'],
+		exclusions: ['Flights', 'Visa', 'Lunch and dinner', 'Travel insurance'],
+		description: p('Christmas looks better from Cape Town: mountain views, ocean drives and the penguins of Boulders Beach.')
+	},
+	{
+		slug: 'mombasa-beach-getaway-4-days',
+		title: 'Mombasa Beach Getaway',
+		summary: '3 nights in a 4★ hotel with breakfast and dinner, Fort Jesus, Old Town sightseeing and beach time.',
+		location: 'Mombasa, Kenya',
+		days: 4,
+		nights: 3,
+		services: ['holidays', 'flights'],
+		prices: usdTiers(550, 720, 960, 'Per person sharing (land package)'),
+		highlights: ['Fort Jesus tour', 'Old Town sightseeing', 'Beach leisure'],
+		inclusions: ['3 nights in a 4★ hotel', 'Daily breakfast and dinner', 'Airport or SGR transfers', 'Fort Jesus tour', 'Old Town sightseeing', 'Local transport'],
+		exclusions: ['Flights or SGR tickets', 'Lunch', 'Travel insurance'],
+		description: p('Enjoy Mombasa’s beaches, historic landmarks and coastal charm on a 3-night getaway filled with culture and ocean views.')
+	},
+	{
+		slug: 'christmas-in-phuket',
+		title: 'Christmas in Phuket',
+		summary: 'A tropical beach escape: 3 nights in a 4★ hotel with breakfast, a Phi Phi Islands tour and airport transfers.',
+		location: 'Phuket, Thailand',
+		days: 4,
+		nights: 3,
+		services: ['holidays', 'flights'],
+		prices: usdTiers(550, 720, 960, 'Per person sharing (land package)'),
+		highlights: ['Phi Phi Islands boat tour', 'Big Buddha', 'Phuket Old Town'],
+		inclusions: ['3 nights in a 4★ hotel', 'Daily breakfast', 'Phi Phi Islands tour', 'Airport transfers'],
+		exclusions: ['Flights', 'Thailand e-Visa', 'Lunch and dinner', 'Travel insurance'],
+		description: p('Swap the cold for turquoise water and limestone cliffs. Spend Christmas on Phuket’s beaches with a full day around the Phi Phi Islands.')
+	},
+	{
+		slug: 'egypt-cairo-escape',
+		title: 'Egypt: Cairo Escape',
+		summary: 'Timeless history in 4 days: the pyramids, the Sphinx and Cairo’s bazaars, with a 4★ hotel, guided sightseeing and entrance fees.',
+		location: 'Cairo, Egypt',
+		days: 4,
+		nights: 3,
+		services: ['holidays', 'flights'],
+		prices: usdTiers(640, 830, 1_120),
+		highlights: ['Pyramids of Giza and the Sphinx', 'Khan el-Khalili bazaar', 'Felucca on the Nile'],
+		inclusions: ['3 nights in a 4★ hotel', 'Daily breakfast', 'Guided sightseeing', 'Private or shared vehicle', 'Entrance fees', 'Airport transfers'],
+		exclusions: ['Flights', 'Visa', 'Lunch and dinner', 'Tips'],
+		description: p('Stand before the pyramids, wander the lantern-lit bazaars and sail the Nile at sunset.')
+	},
+	{
+		slug: 'best-of-tanzania-safari-zanzibar',
+		title: 'Best of Tanzania: Serengeti, Ngorongoro & Zanzibar',
+		summary: 'Tarangire’s elephants, the Serengeti plains and the Ngorongoro Crater, finished with beach days on Zanzibar.',
+		location: 'Tarangire, Serengeti, Ngorongoro & Zanzibar, Tanzania',
+		days: 8,
+		nights: 7,
+		services: ['wildlife-safaris', 'holidays'],
+		featured: true,
+		// The flyer has no price: all three tiers are suggestions.
+		prices: usdTiers(3_250, 4_250, 5_700),
+		highlights: ['Serengeti game drives', 'Ngorongoro Crater', 'Tarangire elephants and baobabs', 'Zanzibar beach days'],
+		inclusions: ['4x4 with driver-guide', 'Safari lodges, full board', 'Zanzibar beach hotel', 'Park fees', 'Domestic flight to Zanzibar'],
+		exclusions: ['International flights', 'Travel insurance', 'Drinks', 'Tips'],
+		description: p('Tanzania’s greatest safari circuit in one journey, with an optional extension to Nyerere National Park (Selous).')
+	},
+	{
+		slug: 'nairobi-city-tour',
+		title: 'Nairobi City Tour',
+		summary: 'A full-day small-group tour: Nairobi National Park, the Giraffe Centre and the Sheldrick elephant orphanage, with lunch and park fees.',
+		location: 'Nairobi, Kenya',
+		days: 1,
+		nights: null,
+		services: ['wildlife-safaris', 'holidays'],
 		prices: [
-			{ label: 'Adult (sharing)', ugx: 2_400_000, usd: 650 },
-			{ label: 'Child under 12', ugx: 1_300_000, usd: 350 }
+			{ tier: 'CLASSIC', label: 'Per person, small group', ugx: null, usd: 96 },
+			{ tier: 'COMFORT', label: 'Per person, private vehicle (2+ people)', ugx: null, usd: 125 },
+			{ tier: 'GOLD', label: 'Per person, private vehicle and guide', ugx: null, usd: 170 }
 		],
-		highlights: ['Christmas dinner on the riverbank', 'Rhino tracking at Ziwa', 'Boat cruise to the falls'],
-		inclusions: ['Transport', 'Lodge accommodation', 'All meals', 'Park fees'],
+		highlights: ['Nairobi National Park and the city skyline', 'Giraffe Centre', 'Sheldrick elephant orphanage', 'Daily departures'],
+		inclusions: ['Hotel pickup and drop-off', 'Professional guide', 'Lunch and park fees'],
 		exclusions: ['Drinks', 'Tips'],
-		description: p('Spend the festive season in the wild with family and friends.')
+		description: p('The only capital city with a national park on its doorstep: giraffes and rhinos against the skyline, baby elephants and the Giraffe Centre in one day.')
 	},
 	{
-		slug: 'zanzibar-new-year',
-		title: 'Zanzibar New Year',
-		summary: 'Ring in the new year on the white beaches of Nungwi.',
-		location: 'Zanzibar',
-		days: 5,
-		nights: 4,
-		services: ['holidays'],
-		departsIn: 31,
-		prices: [{ label: 'Per person (2 sharing)', ugx: 4_600_000, usd: 1_240 }],
-		highlights: ['New Year’s Eve beach party', 'Stone Town tour', 'Snorkelling at Mnemba'],
-		inclusions: ['Return flights', 'Beach hotel', 'Transfers', 'Party entry'],
-		exclusions: ['Visa on arrival', 'Lunches'],
-		description: p('Our most popular group trip of the year. Places are limited.')
-	},
-	{
-		slug: 'rwenzori-day-hike',
-		title: 'Rwenzori Day Hike',
-		summary: 'A guided hike into the Mountains of the Moon, with a night in Kasese.',
-		location: 'Kasese',
+		slug: 'jd-max-medical-camp-kampala',
+		title: 'JD Max Health Care Medical Camp',
+		summary: 'Meet specialists from JD Max Health Care India in Kampala: consultations, report reviews and treatment estimates before you decide to travel.',
+		location: 'Kampala, Uganda',
 		days: 2,
-		nights: 1,
-		services: ['wildlife-safaris'],
-		departsIn: 50,
-		prices: [{ label: 'Per person', ugx: 690_000, usd: 185 }],
-		highlights: ['Hike to the Nyabitaba hut', 'Bakonzo village visit'],
-		inclusions: ['Transport', 'Guide and porters', 'Accommodation', 'Meals'],
-		exclusions: ['Hiking gear'],
-		description: p('A taste of Uganda’s highest mountains without a week-long climb.')
-	},
-	{
-		slug: 'kidepo-easter-expedition',
-		title: 'Kidepo Easter Expedition',
-		summary: 'Uganda’s wildest park over the Easter weekend, flying one way.',
-		location: 'Kidepo Valley NP',
-		days: 5,
-		nights: 4,
-		services: ['wildlife-safaris'],
-		departsIn: 118,
-		prices: [{ label: 'Per person (sharing)', ugx: 5_900_000, usd: 1_590 }],
-		highlights: ['Cheetahs and ostriches in the Narus Valley', 'Karamojong manyatta visit', 'Scenic flight back'],
-		inclusions: ['Road transfer in, flight out', 'Full-board lodge', 'Game drives'],
-		exclusions: ['Drinks', 'Tips'],
-		description: p('Remote, beautiful and almost empty of other visitors.')
-	},
-	{
-		slug: 'lake-bunyonyi-retreat',
-		title: 'Lake Bunyonyi Retreat',
-		summary: 'Canoeing and island hopping on one of Africa’s deepest lakes. Bookings closed.',
-		location: 'Kabale',
-		days: 3,
-		nights: 2,
-		services: ['holidays'],
-		departsIn: 9,
-		closesBefore: 10,
-		prices: [{ label: 'Per person', ugx: 1_200_000, usd: 320 }],
-		highlights: ['Dugout canoe trip', 'Island hopping', 'Sunrise over the terraces'],
-		inclusions: ['Transport', 'Lakeside cottages', 'Meals'],
-		exclusions: ['Drinks'],
-		description: p('Shows a trip whose bookings have closed before departure.')
+		nights: null,
+		kind: 'EVENT',
+		services: ['medical-tourism'],
+		featured: true,
+		// January 2027; the exact date and venue are still to be confirmed.
+		date: '2027-01-23',
+		closesBefore: 2,
+		prices: [],
+		highlights: ['Consultations with JD Max specialists, in Kampala', 'Review of your reports and scans', 'Treatment plan and cost estimate', 'Help with the medical visa and travel if you go ahead'],
+		inclusions: ['Specialist consultation', 'Review of existing reports', 'Follow-up from the Altura medical desk'],
+		exclusions: ['New tests or scans', 'Treatment, flights and visa (quoted separately)'],
+		description: p(
+			'Altura Tours & Travel and JD Max Health Care India bring hospital specialists to Kampala in January 2027.',
+			'Bring your reports, scans and a list of current medication. Places are limited: register and we’ll confirm your time slot by email.'
+		)
 	}
 ];
 
+/** Demo packages from earlier versions of this seed, removed on re-run. */
+const retiredSlugs = [
+	'bwindi-gorilla-trek', 'queen-elizabeth-safari', 'murchison-falls-safari', 'jinja-adventure', 'mombasa-beach-holiday', 'dubai-city-break',
+	'kibale-chimpanzees', 'zanzibar-escape', 'sipi-falls-weekend', 'murchison-christmas-safari', 'zanzibar-new-year', 'rwenzori-day-hike',
+	'kidepo-easter-expedition', 'lake-bunyonyi-retreat'
+];
+
+const topSpots = [
+	{ id: 'demo_s1', name: 'Bwindi Impenetrable Forest', location: 'South-western Uganda', link: '/services/gorilla-trekking', summary: 'Home to around half of the world’s mountain gorillas. Trek to spend an hour with a habituated family.' },
+	{ id: 'demo_s2', name: 'Queen Elizabeth National Park', location: 'Western Uganda', link: '/services/wildlife-safaris', summary: 'Tree-climbing lions in Ishasha and a boat cruise on the Kazinga Channel among hippos and elephants.' },
+	{ id: 'demo_s3', name: 'Murchison Falls National Park', location: 'North-western Uganda', link: '/services/wildlife-safaris', summary: 'The Nile forces itself through a 7-metre gorge: game drives, a boat trip to the falls and rhino tracking at Ziwa.' },
+	{ id: 'demo_s4', name: 'Source of the Nile', location: 'Jinja', link: '/services/holidays', summary: 'Where the world’s longest river leaves Lake Victoria: boat rides, rafting and sunset cruises, two hours from Kampala.' },
+	{ id: 'demo_s5', name: 'Kibale Forest National Park', location: 'Western Uganda', link: '/services/gorilla-trekking', summary: 'The primate capital of East Africa, with chimpanzee tracking among 13 primate species.' },
+	{ id: 'demo_s6', name: 'Lake Bunyonyi', location: 'Kabale', link: null, summary: 'A calm lake of 29 islands among terraced hills, the perfect rest after a gorilla trek.' }
+];
+
 const testimonials = [
-	{ id: 'demo_t1', name: 'Hannah M.', location: 'Germany', rating: 5, featured: true, pkg: 'bwindi-gorilla-trek', quote: 'Seeing the silverback up close was the moment of a lifetime. Altura handled everything, from permits to the lovely lodge.' },
-	{ id: 'demo_t2', name: 'Brian K.', location: 'Kampala, Uganda', rating: 5, featured: true, pkg: 'dubai-city-break', quote: 'Our Dubai trip was smooth from start to end. The visa came through quickly and the hotel was perfect.' },
+	{ id: 'demo_t1', name: 'Hannah M.', location: 'Germany', rating: 5, featured: true, pkg: 'best-of-tanzania-safari-zanzibar', quote: 'The Ngorongoro Crater at sunrise was the moment of a lifetime. Altura handled everything, from the park fees to the lovely lodges.' },
+	{ id: 'demo_t2', name: 'Brian K.', location: 'Kampala, Uganda', rating: 5, featured: true, pkg: 'egypt-cairo-escape', quote: 'Our Cairo trip was smooth from start to end. The visa came through quickly and the hotel was perfect.' },
 	{ id: 'demo_t3', name: 'Grace A.', location: 'Mbarara, Uganda', rating: 5, featured: true, pkg: null, service: 'medical-tourism', quote: 'They organised my mother’s treatment in India and someone checked on us every day. I am very grateful.' },
-	{ id: 'demo_t4', name: 'Tom & Lisa', location: 'United Kingdom', rating: 4, featured: false, pkg: 'queen-elizabeth-safari', quote: 'Lions in the trees and elephants at the channel. Our guide was brilliant.' }
+	{ id: 'demo_t4', name: 'Tom & Lisa', location: 'United Kingdom', rating: 4, featured: false, pkg: 'december-zanzibar-trip', quote: 'Turtles, Stone Town and New Year on the beach. Our guide was brilliant.' }
 ];
 
 const institutions = [
@@ -447,15 +448,19 @@ try {
 		serviceIds.set(s.slug, row.id);
 	}
 
+	// Bookings keep their trip title and date when a package goes (packageId is set null).
+	await prisma.tourPackage.deleteMany({ where: { slug: { in: retiredSlugs } } });
+
 	const packageIds = new Map<string, string>();
 	for (const [i, pkg] of packages.entries()) {
-		const startDate = pkg.departsIn != null ? day(pkg.departsIn) : null;
-		const bookingsCloseAt = pkg.departsIn != null && pkg.closesBefore != null ? day(pkg.departsIn - pkg.closesBefore) : null;
+		const startDate = pkg.date ? new Date(`${pkg.date}T00:00:00Z`) : null;
+		const bookingsCloseAt = startDate && pkg.closesBefore != null ? new Date(startDate.getTime() - pkg.closesBefore * 86_400_000) : null;
 		const data = {
 			title: pkg.title,
 			summary: pkg.summary,
 			description: pkg.description,
 			location: pkg.location,
+			kind: pkg.kind ?? 'TOUR',
 			durationDays: pkg.days,
 			durationNights: pkg.nights,
 			featured: pkg.featured ?? false,
@@ -474,7 +479,7 @@ try {
 		await prisma.tourExclusion.deleteMany({ where: { packageId } });
 		await prisma.packageService.deleteMany({ where: { packageId } });
 		await prisma.packagePrice.createMany({
-			data: pkg.prices.map((pr, sortOrder) => ({ packageId, label: pr.label, amountUGX: pr.ugx, amountUSD: pr.usd, isFromPrice: sortOrder === 0, sortOrder }))
+			data: pkg.prices.map((pr, sortOrder) => ({ packageId, tier: pr.tier, label: pr.label, amountUGX: pr.ugx, amountUSD: pr.usd, isFromPrice: sortOrder === 0, sortOrder }))
 		});
 		const texts = (items: string[]) => items.map((text, sortOrder) => ({ packageId, text, sortOrder }));
 		await prisma.tourHighlight.createMany({ data: texts(pkg.highlights) });
@@ -521,10 +526,15 @@ try {
 		await prisma.blogPost.upsert({ where: { slug: post.slug }, update: data, create: { slug: post.slug, ...data } });
 	}
 
+	for (const [i, spot] of topSpots.entries()) {
+		const data = { name: spot.name, location: spot.location, summary: spot.summary, linkUrl: spot.link, status: 'PUBLISHED' as const, sortOrder: i };
+		await prisma.topSpot.upsert({ where: { id: spot.id }, update: data, create: { id: spot.id, ...data } });
+	}
+
 	// A few leads and bookings so the dashboard lists aren't empty.
 	const inquiries = [
-		{ id: 'demo_q1', name: 'Sarah Johnson', email: 'sarah.j@example.com', phone: '+44 7700 900123', country: 'United Kingdom', pkg: 'bwindi-gorilla-trek', status: 'NEW' as const, groupSize: 2, travelIn: 60, message: 'We would love to trek in July. Is there availability for two?' },
-		{ id: 'demo_q2', name: 'Moses Okello', email: null, phone: '0772 555 010', country: 'Uganda', pkg: 'dubai-city-break', status: 'CONTACTED' as const, groupSize: 4, travelIn: 40, message: 'Family of four for the school holidays. Please send a quote.' },
+		{ id: 'demo_q1', name: 'Sarah Johnson', email: 'sarah.j@example.com', phone: '+44 7700 900123', country: 'United Kingdom', pkg: 'best-of-tanzania-safari-zanzibar', status: 'NEW' as const, groupSize: 2, travelIn: 60, message: 'We would love to do the Tanzania safari in July. Is there availability for two, on the Comfort tier?' },
+		{ id: 'demo_q2', name: 'Moses Okello', email: null, phone: '0772 555 010', country: 'Uganda', pkg: 'christmas-in-cape-town', status: 'CONTACTED' as const, groupSize: 4, travelIn: 20, message: 'Family of four for Christmas. Please send a quote.' },
 		{ id: 'demo_q3', name: 'Aisha Namutebi', email: 'aisha.n@example.com', phone: '+256 701 222333', country: 'Uganda', pkg: null, status: 'QUOTED' as const, groupSize: 1, travelIn: null, message: 'I need help with a UK visitor visa.' }
 	];
 	for (const [i, q] of inquiries.entries()) {
@@ -548,17 +558,17 @@ try {
 	}
 
 	const bookings = [
-		{ id: 'demo_b1', trip: 'sipi-falls-weekend', name: 'Peter Mugisha', email: 'peter.m@example.com', phone: '+256 772 444555', travellers: 2, option: 'Per person (sharing)', status: 'CONFIRMED' as const, staffNotes: 'Deposit paid on Mobile Money.' },
-		{ id: 'demo_b2', trip: 'sipi-falls-weekend', name: 'Joan Atim', email: 'joan.atim@example.com', phone: null, travellers: 1, option: 'Single room', status: 'PENDING' as const, staffNotes: '' },
-		{ id: 'demo_b3', trip: 'murchison-christmas-safari', name: 'The Ssemakula family', email: 'ssemakula@example.com', phone: '+256 703 888999', travellers: 5, option: 'Adult (sharing)', status: 'PENDING' as const, staffNotes: '' },
-		{ id: 'demo_b4', trip: 'zanzibar-new-year', name: 'Daniel Kato', email: 'dkato@example.com', phone: '+256 755 111222', travellers: 2, option: 'Per person (2 sharing)', status: 'CANCELLED' as const, staffNotes: 'Changed plans.' }
+		{ id: 'demo_b1', trip: 'twende-mombasa-festive-trip', name: 'Peter Mugisha', email: 'peter.m@example.com', phone: '+256 772 444555', travellers: 2, option: 'Classic · Early bird, per person sharing', status: 'CONFIRMED' as const, staffNotes: 'Deposit paid on Mobile Money.' },
+		{ id: 'demo_b2', trip: 'twende-mombasa-festive-trip', name: 'Joan Atim', email: 'joan.atim@example.com', phone: null, travellers: 1, option: 'Comfort · Per person sharing', status: 'PENDING' as const, staffNotes: '' },
+		{ id: 'demo_b3', trip: 'december-zanzibar-trip', name: 'The Ssemakula family', email: 'ssemakula@example.com', phone: '+256 703 888999', travellers: 4, option: 'Classic · Per person sharing', status: 'PENDING' as const, staffNotes: '' },
+		{ id: 'demo_b4', trip: 'jd-max-medical-camp-kampala', name: 'Daniel Kato', email: 'dkato@example.com', phone: '+256 755 111222', travellers: 1, option: null, status: 'PENDING' as const, staffNotes: 'Bringing knee MRI.' }
 	];
 	for (const [i, b] of bookings.entries()) {
 		const trip = packages.find((x) => x.slug === b.trip)!;
 		const data = {
 			packageId: packageIds.get(b.trip)!,
 			tripTitle: trip.title,
-			tripDate: day(trip.departsIn!),
+			tripDate: new Date(`${trip.date!}T00:00:00Z`),
 			name: b.name,
 			email: b.email,
 			phone: b.phone,
@@ -574,7 +584,8 @@ try {
 	}
 
 	console.log(
-		`Demo content ready: ${services.length} services, ${packages.length} packages (${packages.filter((x) => x.departsIn != null).length} scheduled trips), ` +
+		`Demo content ready: ${services.length} services, ${packages.length} packages (${packages.filter((x) => x.date && x.kind !== 'EVENT').length} scheduled trips, ` +
+			`${packages.filter((x) => x.kind === 'EVENT').length} events), ${topSpots.length} top spots, ` +
 			`${testimonials.length} testimonials, ${blogPosts.length} blog posts, ${institutions.length} institutions, ${medicalPartners.length} medical partners, ` +
 			`${inquiries.length} inquiries, ${bookings.length} bookings.`
 	);

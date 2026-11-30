@@ -2,9 +2,9 @@
 
 > Audience: Ugandan students, school leavers and working professionals. Tone: educational and reassuring, focused on applications. Prices mainly in UGX.
 >
-> **Destinations follow the Partner Institutions list** (`/dashboard/institutions`). The copy below is written for any country, and only the "Where you can study" section and the package **Location** fields name countries. Today there is one published partner, **University of Leeds (United Kingdom)**, so the United Kingdom is the only country named. When you publish an institution in a new country, add that country to those places (a short paragraph per country, same pattern as the UK one).
+> **Destinations follow the Partner Institutions list** (`/dashboard/institutions`). The copy below is written for any country, and only the "Where you can study" section names countries. Today there is one published partner, **University of Leeds (United Kingdom)**, so the United Kingdom is the only country named. When you publish an institution in a new country, add that country to those places (a short paragraph per country, same pattern as the UK one).
 >
-> **Note on the package form:** "Duration" is required. For these programmes, use the **typical processing time** (e.g. 90 days) and say so in the description.
+> **No packages:** study abroad has no tour packages. Visitors use the study abroad request form on the service page.
 >
 > **Request form:** set this service's form to "Study abroad form". Students then pick up to three partner institutions, ranked, on the service page.
 
@@ -73,147 +73,6 @@ We add new partner universities and countries regularly. If the country you have
 - Parents who want a trusted partner for their child's education abroad
 
 **Your dreams, our mission.** Book a free consultation at our Kampala office or send us a WhatsApp message.
-
----
-
-## PACKAGE 1: Undergraduate Study Abroad
-
-**Title:** Study Abroad: Foundation & Bachelor's Degree Package
-**Slug:** `study-abroad-foundation-bachelors`
-**Location:** Partner universities abroad (United Kingdom)
-**Duration:** 90 days (typical admission-to-arrival timeline)
-**Featured:** Yes
-**Services:** Study Abroad Programmes
-
-**Summary:**
-For Senior Four and Senior Six leavers: complete support to study a foundation or bachelor's degree at one of our partner universities abroad, from course selection and admission to the student visa, flight and arrival.
-
-**Prices** `[confirm: Altura service fee only. Tuition is paid directly to the university]`
-
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Admission + student visa support (service fee) | 2,500,000 | | ✅ |
-| Full package: admission, visa, flight booking and arrival support (excl. ticket cost) | 3,500,000 | | |
-| Application deposit (for course search and application) | 500,000 | | |
-
-**SEO title:** Study a Bachelor's Degree Abroad from Uganda | Altura
-**SEO description:** Admission, student visa, flights and arrival support for foundation and bachelor's programmes at our partner universities abroad. Free consultation in Kampala.
-
-### Description
-
-Finished Senior Four or Senior Six and ready for the next step? Our partner universities offer internationally recognised degrees taught in English, and we guide you from your first question to your first day on campus.
-
-This package gives you complete, step-by-step support from our Kampala office:
-
-**1. Consultation and course matching.** We look at your UCE or UACE results, interests and budget, and shortlist suitable **foundation or bachelor's** programmes at our partner institutions. Popular fields include business, IT and computer science, engineering, law, and health and allied sciences.
-
-**2. Pathway advice.** Some universities accept strong UACE results directly into a bachelor's degree. Others ask for a **foundation year** first. We check the exact requirements for each course so there are no surprises.
-
-**3. Admission.** We prepare and submit your applications and certified documents, follow up with the university and help you understand your **offer letter** and any conditions, such as an English test.
-
-**4. Student visa.** Each country has its own process. For the United Kingdom, for example, the university issues a **CAS (Confirmation of Acceptance for Studies)**, and you then apply for the Student visa with proof of funds, a tuberculosis test certificate and the healthcare surcharge. We guide you through every document and appointment until your visa is issued.
-
-**5. Flights and pre-departure.** We book your flight with the best available student baggage allowance and give you a pre-departure briefing on what to pack, money, accommodation and student life.
-
-**6. Arrival.** We coordinate airport pick-up with the university's arrival service where available and check in once you've settled.
-
-Parents are welcome at every consultation.
-
-### Highlights
-- Course matching at our partner universities, based on your results and budget
-- Foundation and bachelor's degree options
-- Programmes taught in English
-- Step-by-step student visa guidance for your destination
-- Pre-departure briefing for students and parents
-- Airport arrival support
-
-### Inclusions
-- Free initial consultation
-- Course and university shortlist
-- Application preparation and submission (up to 3 partner institutions)
-- Offer letter guidance and acceptance support
-- Student visa application guidance
-- Flight booking with student baggage allowance (ticket cost extra)
-- Pre-departure orientation
-- Airport pick-up coordination
-
-### Exclusions
-- University application, tuition and registration fees (paid directly to the university)
-- Visa fees, healthcare surcharge and medical test fees
-- English proficiency test fees (e.g. IELTS), if required
-- Air ticket cost
-- Accommodation and living expenses
-- Certification and translation of documents
-
----
-
-## PACKAGE 2: Postgraduate Study Abroad
-
-**Title:** Study Abroad: Master's & PhD Package
-**Slug:** `study-abroad-masters-phd`
-**Location:** Partner universities abroad (United Kingdom)
-**Duration:** 120 days (typical admission-to-arrival timeline)
-**Featured:** No
-**Services:** Study Abroad Programmes
-
-**Summary:**
-For graduates and working professionals: support to study a Master's degree, MBA or PhD at one of our partner universities abroad, including programme and supervisor search, applications, the research proposal, student visa and arrival.
-
-**Prices** `[confirm: Altura service fee only]`
-
-| Label | UGX | USD | From price |
-|---|---|---|---|
-| Master's / MBA: admission + student visa support | 3,000,000 | | ✅ |
-| PhD: admission, research proposal guidance + visa support | 4,000,000 | | |
-| Application deposit | 500,000 | | |
-
-**SEO title:** Master's, MBA & PhD Abroad from Uganda | Altura Tours
-**SEO description:** Support for Ugandan graduates applying for a Master's, MBA or PhD at our partner universities abroad: programme search, applications, student visa and arrival.
-
-### Description
-
-Ready to advance your career? A **Master's degree, MBA or PhD** from a respected university abroad gives you an international qualification and network. In the United Kingdom, many taught Master's degrees take just **one year**, which keeps the time away from work and the total cost down.
-
-**Master's and MBA applicants**
-We help you compare **taught and research** programmes at our partner institutions, check entry requirements (degree classification, work experience and English proficiency), and put together a strong application, including your CV, personal statement and references.
-
-**PhD applicants**
-Research degrees need more preparation. We help you identify **potential supervisors** in your field, give guidance on structuring your **research proposal**, point you to scholarship and funding options, and coordinate communication with the faculty.
-
-**For every postgraduate student**, we then:
-- Follow up on your application and **offer letter**
-- Guide you through the **student visa** process for your destination, including proof of funds and medical tests
-- Book your flights and brief you before departure
-- Advise on accommodation for postgraduates and families
-- Coordinate airport arrival
-
-**Travelling with family?** Rules on bringing a spouse or children differ by country and level of study. We'll explain what applies to your programme before you apply.
-
-### Highlights
-- Master's, MBA and PhD options at our partner universities
-- Taught and research programmes
-- Supervisor search and research proposal guidance for PhD applicants
-- Strong applications: CV, personal statement and references
-- Student visa guidance for your destination
-- Advice for students travelling with family
-
-### Inclusions
-- Free initial consultation
-- Programme and university shortlist
-- Application preparation and submission (up to 3 partner institutions)
-- Personal statement and CV review
-- Research proposal guidance and supervisor outreach (PhD tier)
-- Student visa guidance
-- Flight booking (ticket cost extra)
-- Pre-departure orientation and airport pick-up coordination
-
-### Exclusions
-- University application, tuition and bench fees
-- Visa fees, healthcare surcharge and medical test fees
-- English proficiency test fees (IELTS/TOEFL), if required
-- Air ticket cost
-- Accommodation and living expenses
-- Medical insurance
 
 ---
 
@@ -307,4 +166,4 @@ Ask us for an **itemised estimate** for the courses you're considering, and look
 
 ## Start your journey
 
-At Altura, **your education is our priority**. Our [Foundation & Bachelor's](/tours/study-abroad-foundation-bachelors) and [Master's & PhD](/tours/study-abroad-masters-phd) packages cover everything from choosing a course at one of our partner universities to your arrival on campus. Book a free consultation at our office on Kampala Road or send us a WhatsApp message.
+At Altura, **your education is our priority**. We help with everything, from choosing a course at one of our partner universities to your arrival on campus. Book a free consultation at our office on Kampala Road or send us a WhatsApp message.

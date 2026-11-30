@@ -6,6 +6,7 @@ import InboxIcon from '@lucide/svelte/icons/inbox';
 import MedicalIcon from '@lucide/svelte/icons/hospital';
 import InstitutionsIcon from '@lucide/svelte/icons/graduation-cap';
 import MediaIcon from '@lucide/svelte/icons/images';
+import TopSpotsIcon from '@lucide/svelte/icons/mountain';
 import PackagesIcon from '@lucide/svelte/icons/map';
 import ServicesIcon from '@lucide/svelte/icons/briefcase-business';
 import SettingsIcon from '@lucide/svelte/icons/settings';
@@ -41,6 +42,7 @@ export const NAV_GROUPS: NavGroup[] = [
 		items: [
 			{ title: 'Services', href: '/dashboard/services', icon: ServicesIcon },
 			{ title: 'Tour Packages', href: '/dashboard/packages', icon: PackagesIcon },
+			{ title: 'Top Spots', href: '/dashboard/top-spots', icon: TopSpotsIcon },
 			{ title: 'Blog', href: '/dashboard/blog', icon: BlogIcon },
 			{ title: 'Testimonials', href: '/dashboard/testimonials', icon: TestimonialsIcon },
 			{ title: 'Partner Institutions', href: '/dashboard/institutions', icon: InstitutionsIcon },
