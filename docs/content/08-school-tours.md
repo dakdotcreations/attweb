@@ -83,7 +83,7 @@ Tell us your school, class level, number of students, preferred destination and 
 A practical checklist for head teachers and trip organisers: choosing a destination in Uganda, the region or abroad, linking it to the curriculum, keeping students safe, managing costs and communicating with parents.
 
 **SEO title:** How to Plan a School Trip: A Teacher's Checklist | Altura
-**SEO description:** A practical guide for schools: choosing local, regional or international destinations, curriculum links, safety, supervision ratios, travel documents, budgeting and parent communication.
+**SEO description:** A practical guide for schools: choosing a destination, curriculum links, safety, supervision ratios, documents, budgets and parent communication.
 
 ### Content
 

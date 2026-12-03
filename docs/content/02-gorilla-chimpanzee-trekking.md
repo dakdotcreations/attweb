@@ -75,13 +75,45 @@ Uganda's gorilla permits cost less than Rwanda's, which is one reason many trave
 
 ## How do gorilla permits work?
 
-- Every trekker needs a **gorilla permit**, issued by the Uganda Wildlife Authority (UWA).
-- Each habituated family can be visited by **a maximum of eight people per day**, so permits are limited.
-- **Prices are set by UWA** and differ for foreign non-residents, foreign residents and East African citizens. Rates change from time to time, so ask us for the current price when you enquire.
-- The permit covers the trek, the rangers and **one hour with the gorillas**.
-- You must be **at least 15 years old** to trek.
+Every trekker needs a **gorilla tracking permit**, issued by the [Uganda Wildlife Authority (UWA)](https://ugandawildlife.org/), the government body that manages Uganda's national parks. Permits are required for both gorilla parks:
 
-**Book early.** For June to September and December to February, we recommend securing permits **3–6 months ahead**. Your permit is tied to a specific date and sector, so we'll confirm it before arranging the rest of your trip.
+- [Bwindi Impenetrable National Park](https://ugandawildlife.org/national-parks/bwindi-impenetrable-national-park/)
+- [Mgahinga Gorilla National Park](https://ugandawildlife.org/national-parks/mgahinga-gorilla-national-park/)
+
+The rules below come from UWA's [Conservation Tariff](https://ugandawildlife.org/wp-content/uploads/2024/03/UWA-Conservation-Tariff-July-2024-June-2026.pdf):
+
+- **Eight visitors per gorilla family per day**, which is why permits sell out.
+- **One hour with the gorillas.** The permit also covers the guide, the park entrance fee for that day and a community contribution.
+- **Minimum age: 15 years.**
+- **Bring your permit and payment receipt** on the day. Rangers check them at the briefing.
+- **Bonus:** each permit holder gets a free day's entrance to Lake Mburo National Park or Toro-Semliki Wildlife Reserve, within a month before or after the trek (activity fees not included).
+
+## How much does a gorilla permit cost?
+
+UWA sets the price, and it depends on your residence status. These are the rates in UWA's 2024–2026 tariff:
+
+| Visitor category | Gorilla tracking | Gorilla habituation experience (4 hours) |
+|---|---|---|
+| Foreign non-residents | USD 800 | USD 1,500 |
+| Foreign residents of Uganda | USD 700 | USD 1,000 |
+| Rest of Africa | USD 500 | USD 1,000 |
+| East African citizens | UGX 300,000 | UGX 750,000 |
+
+UWA reviews its tariff from time to time and sometimes offers lower rates in the quieter months, so we always confirm the current price before you pay. You'll need a valid passport or ID that proves your residence status.
+
+## How to book a gorilla permit: step by step
+
+UWA's rules say **gorilla and chimpanzee permits for foreign non-residents and visitors from the rest of Africa can only be booked through a licensed tour operator**. You can check that a company is licensed on the Uganda Tourism Board's [list of licensed tour companies](https://utb.go.ug/licensed-tour-companies/). Here's how it works with Altura:
+
+1. **Choose your dates and park.** Tell us when you'd like to trek, how many people are travelling and your nationality or residence status. In Bwindi, the sector matters too (Buhoma, Ruhija, Rushaga or Nkuringo), because the drive between sectors can take hours.
+2. **We check availability** with UWA for your date and sector and hold the permits if they're free.
+3. **You pay for the permits.** We pay UWA on your behalf, and the permits are issued in your names.
+4. **We send you copies** of your permits and receipts, and plan the rest of your trip (transport, lodge and porters) around the trek.
+5. **On the day,** you report early to the park office in your sector for the morning briefing, with your passport and permit.
+
+**Changes and cancellations:** a permit is for a specific date, park and sector. UWA charges a fine of **25% of the permit fee for a late reschedule** and **50% for tracking in a different location** from the one on your permit, so plan your route carefully. Tell us as early as possible if your plans change.
+
+**Book early.** For June to September and December to February, we recommend securing permits **3–6 months ahead**.
 
 ## How fit do you need to be?
 
@@ -97,7 +129,7 @@ You don't need to be an athlete, but you should be comfortable walking for sever
 These rules protect the gorillas, which are vulnerable to human illnesses:
 
 1. Do not trek if you have a cold, flu or any infectious illness.
-2. Keep a distance of **at least 7 metres** from the gorillas.
+2. Keep a distance of **at least 10 metres** from the gorillas (UWA's rule).
 3. Wear a face mask when asked by rangers.
 4. Speak quietly, and don't eat or drink near the gorillas.
 5. No flash photography.
@@ -128,6 +160,17 @@ These rules protect the gorillas, which are vulnerable to human illnesses:
 
 Most travellers combine gorillas with **chimpanzee tracking in Kibale Forest**. Chimps are faster, louder and more active than gorillas. Following them as they call and climb through the trees is a very different experience, and a thrilling one. We can plan a trip that covers both.
 
+Chimpanzee tracking in [Kibale National Park](https://ugandawildlife.org/national-parks/kibale-national-park/) also needs a UWA permit: **USD 250** for foreign non-residents, USD 200 for foreign residents and UGX 180,000 for East African citizens in the 2024–2026 tariff. The minimum age is **12**, and you get one hour with the chimpanzees.
+
 ## Ready to meet the gorillas?
 
 Tell us your preferred dates, and we'll check permit availability and send you a clear, no-obligation quote. You can send an inquiry from this page or message us on WhatsApp.
+
+## Official sources
+
+- [Uganda Wildlife Authority](https://ugandawildlife.org/)
+- [Bwindi Impenetrable National Park (UWA)](https://ugandawildlife.org/national-parks/bwindi-impenetrable-national-park/)
+- [Mgahinga Gorilla National Park (UWA)](https://ugandawildlife.org/national-parks/mgahinga-gorilla-national-park/)
+- [Kibale National Park (UWA)](https://ugandawildlife.org/national-parks/kibale-national-park/)
+- [UWA Conservation Tariff, July 2024 – June 2026 (PDF)](https://ugandawildlife.org/wp-content/uploads/2024/03/UWA-Conservation-Tariff-July-2024-June-2026.pdf)
+- [Uganda Tourism Board: licensed tour companies](https://utb.go.ug/licensed-tour-companies/)
