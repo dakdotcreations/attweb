@@ -136,7 +136,7 @@
 
 <section
 	bind:this={root}
-	class="bg-forest-950 text-paper relative isolate h-[100svh] min-h-[40rem] overflow-hidden"
+	class="bg-forest-950 text-paper relative isolate h-[100svh] min-h-[34rem] overflow-hidden"
 	aria-roledescription="carousel"
 	aria-label="Our services"
 	onmouseenter={() => (hovering = true)}
@@ -181,21 +181,22 @@
 	</div>
 
 	{#if current}
-		<div class="mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pt-28 pb-8 sm:px-6 sm:pb-10 lg:grid lg:grid-cols-12 lg:content-end lg:items-end lg:gap-x-10 lg:gap-y-10 lg:px-8 lg:pb-14">
+		<div class="mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pt-28 pb-8 sm:px-6 sm:pb-10 lg:grid lg:grid-cols-12 lg:content-end lg:items-end lg:gap-x-10 lg:gap-y-10 lg:px-8 lg:pb-14 [@media(max-height:44rem)]:pt-24 [@media(max-height:44rem)]:lg:gap-y-6 [@media(max-height:44rem)]:lg:pb-8">
 			<!-- Current service -->
 			<div class="lg:col-span-5" aria-live={playing ? 'off' : 'polite'}>
 				{#key current.id}
 					<div in:fade={{ duration: 700 * ms, delay: 150 * ms }}>
 						<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
-						<p class="font-display mt-5 text-[3.25rem] leading-[0.92] font-semibold text-balance uppercase sm:text-7xl lg:text-[6.25rem]">
+						<!-- Sized by the smaller of width and height, so short laptop screens (taskbar + browser bars) still fit the hero. -->
+						<p class="font-display mt-5 text-[clamp(2.25rem,min(13vw,8svh),3.25rem)] leading-[0.92] font-semibold text-balance uppercase sm:text-[clamp(2.5rem,min(11vw,9svh),4.5rem)] lg:text-[clamp(3rem,min(7.5vw,12svh),6.25rem)] [@media(max-height:44rem)]:mt-3">
 							{current.name}
 						</p>
 						{#if current.summary}
-							<p class="text-paper/80 mt-5 line-clamp-3 max-w-md text-base leading-relaxed sm:text-lg">{current.summary}</p>
+							<p class="text-paper/80 mt-5 line-clamp-3 max-w-md text-base leading-relaxed sm:text-lg [@media(max-height:44rem)]:mt-3 [@media(max-height:44rem)]:line-clamp-2 [@media(max-height:44rem)]:text-sm">{current.summary}</p>
 						{/if}
 					</div>
 				{/key}
-				<div class="mt-8 flex items-center gap-3">
+				<div class="mt-8 flex items-center gap-3 [@media(max-height:44rem)]:mt-5">
 					{#if wa}
 						<a
 							href={wa}
@@ -227,7 +228,7 @@
 								animate:flip={{ duration: 700 * ms }}
 								in:fade={{ duration: 500 * ms, delay: 300 * ms }}
 								out:fade={{ duration: 250 * ms }}
-								class="w-24 shrink-0 sm:w-40 lg:w-52"
+								class="w-32 shrink-0 sm:w-[min(10rem,22svh)] lg:w-[min(13rem,24svh)]"
 							>
 								<button
 									type="button"
@@ -239,8 +240,9 @@
 									{#if src}
 										<img {src} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
 									{/if}
-									<span class="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent"></span>
-									<span class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
+									<span class="absolute inset-0 hidden bg-linear-to-t from-black/80 via-black/10 to-transparent sm:block"></span>
+									<!-- Phones: cards are photo-only (the button's aria-label still names the service). -->
+									<span class="absolute inset-x-3 bottom-3 hidden sm:inset-x-4 sm:bottom-4 sm:block">
 										<span class="bg-gold-400 mb-2 block h-px w-5" aria-hidden="true"></span>
 										<span class="font-display block text-base leading-none font-semibold uppercase sm:text-xl">{s.name}</span>
 									</span>
