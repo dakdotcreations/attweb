@@ -110,15 +110,18 @@
 		<div class="perforated-top bg-paper text-engrave flex items-end justify-between gap-4 px-4 pt-4 pb-3 sm:px-5">
 			<p class="min-w-0 text-xs leading-snug">
 				{#if issue}
-				<span class={cn('text-forest-800 block font-bold tracking-[0.16em] uppercase', size === 'lg' ? 'text-5xl' : 'text-4xl')}>{issue}</span>
+				<span class={cn('text-forest-800 block font-bold uppercase', size === 'lg' ? 'text-4xl' : 'text-3xl')}>{issue}</span>
 				{/if}
 				<!-- {#if denomination && price?.label}<span class="text-engrave/65 block">{price.label}</span>{/if} -->
 			</p>
 			{#if denomination}
-				<p class="shrink-0 text-right leading-none">
-					<span class="text-forest-700 block text-xs font-bold tracking-[0.16em]">FROM</span>
+				<p class="shrink-0 text-right leading-none flex gap-2">
+				    <div class="grid">
+    					<span class="text-forest-700 block text-xs font-bold">FROM</span>
+    					<span class="text-sm">{denomination.currency}</span>
+					</div>
 					<span class={cn('font-display text-forest-900 mt-1 block font-semibold tabular-nums', size === 'lg' ? 'text-4xl' : 'text-3xl')}>
-						<i class="text-sm">{denomination.currency}</i> {denomination.amount}
+						{denomination.amount}
 					</span>
 				</p>
 			{/if}
