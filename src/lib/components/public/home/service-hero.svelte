@@ -186,7 +186,6 @@
 			<div class="lg:col-span-5" aria-live={playing ? 'off' : 'polite'}>
 				{#key current.id}
 					<div in:fade={{ duration: 700 * ms, delay: 150 * ms }}>
-						<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
 						<p class="font-display mt-5 text-[3.25rem] leading-[0.92] font-semibold text-balance uppercase sm:text-7xl lg:text-[6.25rem]">
 							{current.name}
 						</p>
@@ -195,7 +194,7 @@
 						{/if}
 					</div>
 				{/key}
-				<div class="mt-8 flex items-center gap-3">
+				<div class="mt-8 hidden md:flex items-center gap-3">
 					{#if wa}
 						<a
 							href={wa}
@@ -233,16 +232,15 @@
 									type="button"
 									data-queue-key={key}
 									onclick={() => advance(k + 1)}
-									class="group perforated-left border-4 border-cream-200/10 focus-visible:outline-gold-400 relative block aspect-square md:aspect-6/8 w-full overflow-hidden rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[-webkit-mask:none] focus-visible:[mask:none]"
+									class="group perforated-left border-4 border-cream-200/10 focus-visible:outline-gold-400 relative block aspect-3/4 md:aspect-6/8 w-full overflow-hidden rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:[-webkit-mask:none] focus-visible:[mask:none]"
 									aria-label="Show {s.name}"
 								>
 									{#if src}
 										<img {src} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
 									{/if}
 									<span class="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent"></span>
-									<span class="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-										<span class="bg-gold-400 mb-2 block h-px w-5" aria-hidden="true"></span>
-										<span class="font-display block text-base leading-none font-semibold uppercase sm:text-xl">{s.name}</span>
+									<span class="absolute inset-x-2 bottom-2 sm:inset-x-4 sm:bottom-4">
+										<span class="font-display block text-sm leading-none font-semibold uppercase sm:text-xl">{s.name}</span>
 									</span>
 								</button>
 							</li>

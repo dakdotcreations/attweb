@@ -40,7 +40,6 @@
 />
 
 <PageHero
-
 	title="Let's plan your journey"
 	intro="Tell us what you have in mind and we'll put together options for you. Prefer to chat? We're on WhatsApp."
 />

@@ -189,7 +189,6 @@
 		style="padding-top: calc(6.5rem + env(safe-area-inset-top, 0px)); padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px))"
 	>
 		<nav class="mt-auto" aria-label="Mobile">
-			<span class="menu-item bg-gold-400 block h-0.5 w-10" style:--i={0} aria-hidden="true"></span>
 			<ul class="border-paper/10 mt-6 border-b">
 				{#each MAIN_NAV as item, i (item.href)}
 					<li class="menu-item border-paper/10 border-t" style:--i={i + 1}>

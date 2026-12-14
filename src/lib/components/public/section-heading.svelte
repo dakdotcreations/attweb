@@ -29,7 +29,6 @@
 	{@attach reveal({ selector: '[data-reveal]', stagger: 0.08 })}
 >
 	<div class={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
-		<span data-reveal class={cn('block h-0.5 w-10', align === 'center' && 'mx-auto', tone === 'light' ? 'bg-gold-400' : 'bg-gold-500')} aria-hidden="true"></span>
 		<h2
 			{id}
 			data-reveal

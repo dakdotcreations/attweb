@@ -35,7 +35,6 @@
 	<section class="bg-forest-950 text-paper py-20 sm:py-28" aria-labelledby="quotes-title">
 		<div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
 			<div class="lg:col-span-4 lg:pt-4" {@attach reveal()}>
-				<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
 				<h2 id="quotes-title" class="font-display mt-5 text-5xl leading-[0.95] font-semibold uppercase sm:text-6xl">Letters home</h2>
 			</div>
 			<ul class={cn('grid gap-6 lg:col-span-8', shown.length > 1 && 'md:grid-cols-2')} {@attach reveal({ selector: ':scope > li', stagger: 0.1 })}>

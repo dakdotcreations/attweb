@@ -90,12 +90,12 @@
 		<div class="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/15 to-transparent"></div>
 
 		<div class={cn('text-paper absolute inset-x-0 bottom-0', size === 'lg' ? 'p-6 sm:p-8' : 'p-4 sm:p-5')}>
-			<span class="bg-gold-400 block h-0.5 w-6" aria-hidden="true"></span>
+			<!-- <span class="bg-gold-400 block h-0.5 w-6" aria-hidden="true"></span> -->
 			<svelte:element
 				this={`h${headingLevel}`}
 				class={cn(
 					'font-display mt-3 leading-[0.95] font-semibold text-balance uppercase',
-					size === 'lg' ? 'text-4xl sm:text-5xl' : aspect === 'square' ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'
+					size === 'lg' ? 'text-4xl md:text-5xl' : aspect === 'square' ? 'text-xl md:text-2xl' : 'text-2xl md:text-3xl'
 				)}
 			>
 				<!-- Stretched link: the whole card is the target. -->
@@ -109,14 +109,16 @@
 		<!-- Ticket stub: the only paper on the card. -->
 		<div class="perforated-top bg-paper text-engrave flex items-end justify-between gap-4 px-4 pt-4 pb-3 sm:px-5">
 			<p class="min-w-0 text-xs leading-snug">
-				{#if issue}<span class="text-forest-800 block font-bold tracking-[0.16em] uppercase">{issue}</span>{/if}
-				{#if denomination && price?.label}<span class="text-engrave/65 block">{price.label}</span>{/if}
+				{#if issue}
+				<span class={cn('text-forest-800 block font-bold tracking-[0.16em] uppercase', size === 'lg' ? 'text-5xl' : 'text-4xl')}>{issue}</span>
+				{/if}
+				<!-- {#if denomination && price?.label}<span class="text-engrave/65 block">{price.label}</span>{/if} -->
 			</p>
 			{#if denomination}
 				<p class="shrink-0 text-right leading-none">
-					<span class="text-forest-700 block text-xs font-bold tracking-[0.16em]">FROM {denomination.currency}</span>
+					<span class="text-forest-700 block text-xs font-bold tracking-[0.16em]">FROM</span>
 					<span class={cn('font-display text-forest-900 mt-1 block font-semibold tabular-nums', size === 'lg' ? 'text-4xl' : 'text-3xl')}>
-						{denomination.amount}
+						<i class="text-sm">{denomination.currency}</i> {denomination.amount}
 					</span>
 				</p>
 			{/if}

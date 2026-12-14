@@ -50,7 +50,6 @@
 
 	<div class="mx-auto grid max-w-7xl grid-cols-1 items-end gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8" {@attach reveal({ selector: '[data-reveal]', stagger: 0.1 })}>
 		<div class="lg:col-span-7">
-			<span data-reveal class={cn('block h-0.5 w-10', light ? 'bg-gold-500' : 'bg-gold-400')} aria-hidden="true"></span>
 			<h2 id="cta-title" data-reveal class="font-display mt-5 text-5xl leading-[0.95] font-semibold text-balance uppercase sm:text-7xl">
 				Tell us where you're going
 			</h2>

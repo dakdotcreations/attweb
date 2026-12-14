@@ -31,7 +31,6 @@
 			<div class="flex size-full items-center justify-center"><img src={LOGO.mark} alt="" class="w-1/4 opacity-30 grayscale" loading="lazy" /></div>
 		{/if}
 	</div>
-	<span class="bg-gold-500 mt-5 block h-0.5 w-6" aria-hidden="true"></span>
 	<svelte:element this={`h${headingLevel}`} class="font-display text-forest-950 mt-3 text-2xl leading-[1] font-semibold uppercase text-balance">
 		<a href="/blog/{post.slug}" class="decoration-gold-500 decoration-2 underline-offset-4 group-hover:underline after:absolute after:inset-0 focus-visible:underline focus-visible:outline-none">{post.title}</a>
 	</svelte:element>

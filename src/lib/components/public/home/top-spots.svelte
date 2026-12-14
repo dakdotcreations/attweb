@@ -28,7 +28,6 @@
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="flex flex-wrap items-end justify-between gap-6" {@attach reveal()}>
 				<div class="max-w-2xl">
-					<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
 					<h2 id="top-spots-title" class="font-display mt-5 text-5xl leading-[0.95] font-semibold text-balance uppercase sm:text-6xl">Most visited</h2>
 					<p class="text-ink/70 mt-5 text-lg leading-relaxed">The places travellers ask us for most. Tell us which ones you'd like to see and we'll plan the route.</p>
 				</div>
@@ -47,7 +46,7 @@
 				{#each spots as spot (spot.id)}
 					<li>
 						<article
-							class="group outline-gold-400 relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-md ring-1 ring-forest-950/10 outline-offset-3 has-[a:focus-visible]:outline-2"
+							class="group outline-gold-400 relative isolate flex aspect-square flex-col justify-end overflow-hidden rounded-md ring-1 ring-forest-950/10 outline-offset-3 has-[a:focus-visible]:outline-2"
 						>
 							{#if spot.image}
 								<img
@@ -64,11 +63,11 @@
 									<img src={LOGO.mark} alt="" class="w-1/3 opacity-30 grayscale" loading="lazy" />
 								</div>
 							{/if}
-							<div class="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
+							<div class="absolute inset-0 -z-10 bg-linear-to-t from-black/70 via-black/10 to-transparent"></div>
 							<div class="text-paper p-5 sm:p-6">
 								{#if spot.location}
 									<p class="text-gold-300 flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] uppercase">
-										<MapPinIcon class="size-3.5" />{spot.location}
+										<MapPinIcon class="size-4" />{spot.location}
 									</p>
 								{/if}
 								<h3 class="font-display mt-2 text-2xl leading-[0.95] font-semibold text-balance uppercase sm:text-3xl">

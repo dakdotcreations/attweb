@@ -29,7 +29,7 @@
 		<div class="absolute inset-0 -z-10 bg-linear-to-t from-black/60 to-transparent"></div>
 	{/if}
 	<div class={['mx-auto max-w-7xl px-4 sm:px-6 lg:px-8', image ? 'pt-24 pb-14 sm:pt-32 sm:pb-16 lg:pt-40' : 'py-16 sm:py-20']}>
-		{#if breadcrumbs.length}
+		<!-- {#if breadcrumbs.length}
 			<nav aria-label="Breadcrumb" class="text-paper/65 mb-8 text-xs font-semibold">
 				<ol class="flex flex-wrap items-center gap-2">
 					<li><a href="/" class="hover:text-gold-300">Home</a></li>
@@ -39,8 +39,7 @@
 					{/each}
 				</ol>
 			</nav>
-		{/if}
-		<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
+		{/if} -->
 		<h1 class="font-display mt-5 max-w-4xl text-5xl leading-[0.95] font-semibold text-balance uppercase sm:text-7xl">{title}</h1>
 		{#if intro}<p class="text-paper/80 mt-5 max-w-2xl text-lg leading-relaxed">{intro}</p>{/if}
 		{@render children?.()}

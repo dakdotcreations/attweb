@@ -140,13 +140,13 @@
 	<div class="from-forest-950 via-forest-950/50 absolute inset-0 -z-10 bg-linear-to-t to-black/30"></div>
 
 	<div class="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-14 sm:px-6 lg:px-8" {@attach reveal({ selector: '[data-reveal]', stagger: 0.08, start: 'top 95%' })}>
-		<nav data-reveal aria-label="Breadcrumb" class="text-paper/70 text-xs font-semibold">
+		<!-- <nav data-reveal aria-label="Breadcrumb" class="text-paper/70 text-xs font-semibold">
 			<ol class="flex flex-wrap items-center gap-2">
 				<li><a href="/" class="hover:text-gold-300">Home</a></li>
 				<li aria-hidden="true">/</li>
 				<li><a href={isEvent ? '/tours#events' : '/tours'} class="hover:text-gold-300">{isEvent ? 'Events' : 'Tours'}</a></li>
 			</ol>
-		</nav>
+		</nav> -->
 		{#if pkg.services.length}
 			<p data-reveal class="mt-5 flex flex-wrap gap-2">
 				{#each pkg.services as service (service.id)}

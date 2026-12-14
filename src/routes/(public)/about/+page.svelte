@@ -27,10 +27,9 @@
 <section class="bg-paper">
 	<div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-8 lg:py-24">
 		<div {@attach reveal({ selector: '[data-reveal]', stagger: 0.08, start: 'top 95%' })}>
-			<nav data-reveal aria-label="Breadcrumb" class="text-ink/55 text-xs font-semibold">
+			<!-- <nav data-reveal aria-label="Breadcrumb" class="text-ink/55 text-xs font-semibold">
 				<a href="/" class="hover:text-forest-700">Home</a> <span aria-hidden="true">/</span> About
-			</nav>
-			<span data-reveal class="bg-gold-500 mt-8 block h-0.5 w-10" aria-hidden="true"></span>
+			</nav> -->
 			<h1 data-reveal class="font-display text-forest-950 mt-5 text-5xl leading-[0.95] font-semibold text-balance uppercase sm:text-7xl">
 				Your journey, our passion
 			</h1>
@@ -58,10 +57,9 @@
 {#if data.team.length}
 	<section class="bg-forest-900 text-paper py-20 sm:py-28" aria-labelledby="team-title">
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-			<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
 			<h2 id="team-title" class="font-display mt-5 text-5xl leading-[0.95] font-semibold uppercase sm:text-6xl" {@attach reveal()}>The Team</h2>
 			<p class="text-paper/75 mt-5 max-w-xl text-lg">The people who plan your trip and answer your messages.</p>
-			<ul class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4" {@attach reveal({ selector: ':scope > li', stagger: 0.08 })}>
+			<ul class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4 sm:grid-cols-3 lg:grid-cols-4" {@attach reveal({ selector: ':scope > li', stagger: 0.08 })}>
 				{#each data.team as person (person.id)}
 					{@const wa = whatsappLink(person.whatsapp, `Hello ${person.name}, I'd like help planning a trip.`)}
 					<li>
@@ -85,7 +83,6 @@
 <section class={data.team.length ? 'bg-paper' : 'bg-paper-200'} aria-labelledby="services-title">
 	<div class="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:gap-20 lg:px-8 lg:py-28">
 		<div {@attach reveal()}>
-			<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
 			<h2 id="services-title" class="font-display text-forest-950 mt-5 text-4xl font-semibold uppercase sm:text-5xl">Our services</h2>
 			<p class="text-ink/70 mt-5 max-w-md text-lg leading-relaxed">
 				From the first safari idea to the flight home, one team handles the planning.
@@ -112,12 +109,10 @@
 <section class="bg-paper-200" aria-label="Vision and mission">
 	<div class="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-28" {@attach reveal({ selector: ':scope > article', stagger: 0.12 })}>
 		<article>
-			<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
 			<h2 class="font-display text-forest-950 mt-5 text-4xl font-semibold uppercase sm:text-5xl">Our vision</h2>
 			<p class="text-ink/80 mt-5 text-lg leading-relaxed">{VISION}</p>
 		</article>
 		<article>
-			<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
 			<h2 class="font-display text-forest-950 mt-5 text-4xl font-semibold uppercase sm:text-5xl">Our mission</h2>
 			<p class="text-ink/80 mt-5 text-lg leading-relaxed">{MISSION}</p>
 		</article>
@@ -128,7 +123,6 @@
 <section class="bg-forest-950 text-paper py-20 sm:py-28" aria-labelledby="objectives-title">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div {@attach reveal()}>
-			<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
 			<h2 id="objectives-title" class="font-display mt-5 text-5xl leading-[0.95] font-semibold uppercase sm:text-6xl">What guides us</h2>
 		</div>
 		<ol class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" {@attach reveal({ selector: ':scope > li', stagger: 0.05, y: 20 })}>

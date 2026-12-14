@@ -11,6 +11,7 @@
 	import WhatsAppButton from '#lib/components/public/whatsapp-button.svelte';
 	import { cn } from '#lib/utils.js';
 	import type { PageProps } from './$types';
+    import PageHero from '#lib/components/public/page-hero.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -56,33 +57,28 @@
 	image={data.photos[0]?.url}
 />
 
-<div class="bg-forest-950 text-paper min-h-[70svh]">
-	<header class="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-x-10 gap-y-6 px-4 pt-14 pb-8 sm:px-6 lg:px-8 lg:pt-20">
-		<div>
-			<h1 class="font-display text-5xl leading-[0.95] font-semibold uppercase sm:text-6xl">{data.activeCategory || 'Gallery'}</h1>
-			<p class="text-paper/70 mt-3 max-w-xl">
-				Photos from our journeys and our travellers, newest first.
-				{#if data.total}<span class="text-paper/50 tabular-nums">{data.total} {data.total === 1 ? 'photo' : 'photos'}.</span>{/if}
-			</p>
-		</div>
-		{#if data.categories.length}
-			<nav aria-label="Filter by category" class="-mx-1 flex max-w-full gap-1 overflow-x-auto [scrollbar-width:thin]">
-				{#each ['', ...data.categories] as c (c)}
-					{@const isActive = data.activeCategory === c}
-					<a
-						href={href({ category: c })}
-						aria-current={isActive ? 'page' : undefined}
-						class={cn(
-							'shrink-0 px-2 py-2 text-sm font-semibold whitespace-nowrap underline-offset-[10px] transition-colors',
-							isActive ? 'text-paper decoration-gold-400 underline decoration-2' : 'text-paper/65 hover:text-paper'
-						)}
-					>
-						{c || 'All photos'}
-					</a>
-				{/each}
-			</nav>
-		{/if}
-	</header>
+<PageHero
+	title={data.activeCategory || 'Gallery'}
+	image={null}
+	intro="Photos from our journeys and our travels">
+	{#if data.categories.length}
+		<nav aria-label="Filter by category" class="-mx-1 flex max-w-full gap-1 overflow-x-auto [scrollbar-width:thin]">
+			{#each ['', ...data.categories] as c (c)}
+				{@const isActive = data.activeCategory === c}
+				<a
+					href={href({ category: c })}
+					aria-current={isActive ? 'page' : undefined}
+					class={cn(
+						'shrink-0 px-2 py-2 text-sm font-semibold whitespace-nowrap underline-offset-[10px] transition-colors',
+						isActive ? 'text-paper decoration-gold-400 underline decoration-2' : 'text-paper/65 hover:text-paper'
+					)}
+				>
+					{c || 'All photos'}
+				</a>
+			{/each}
+		</nav>
+	{/if}
+</PageHero>
 
 	{#if data.photos.length}
 		<div class="px-0.5 pb-4 sm:px-1">

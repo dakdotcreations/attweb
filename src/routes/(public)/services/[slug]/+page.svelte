@@ -79,14 +79,13 @@
 	{/if}
 	<div class="from-forest-950 via-forest-950/55 absolute inset-0 -z-10 bg-linear-to-t to-black/30"></div>
 	<div class="relative mx-auto w-full max-w-7xl px-4 pt-32 pb-14 sm:px-6 lg:px-8" {@attach reveal({ selector: '[data-reveal]', stagger: 0.08, start: 'top 95%' })}>
-		<nav data-reveal aria-label="Breadcrumb" class="text-paper/70 text-xs font-semibold">
+		<!-- <nav data-reveal aria-label="Breadcrumb" class="text-paper/70 text-xs font-semibold">
 			<ol class="flex flex-wrap items-center gap-2">
 				<li><a href="/" class="hover:text-gold-300">Home</a></li>
 				<li aria-hidden="true">/</li>
 				<li><a href="/services" class="hover:text-gold-300">Services</a></li>
 			</ol>
-		</nav>
-		<span data-reveal class="bg-gold-400 mt-8 block h-0.5 w-10" aria-hidden="true"></span>
+		</nav> -->
 		<h1 data-reveal class="font-display text-paper mt-5 max-w-4xl text-5xl leading-[0.95] font-semibold uppercase text-balance sm:text-7xl lg:text-8xl">{service.name}</h1>
 		{#if service.summary}<p data-reveal class="text-paper/80 mt-5 max-w-2xl text-lg">{service.summary}</p>{/if}
 		<div data-reveal class="mt-8 flex flex-wrap gap-3">
@@ -139,7 +138,6 @@
 <section id="inquire" class="bg-forest-900 text-paper scroll-mt-28" aria-labelledby="svc-inquire-title">
 <div class="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_1.4fr] lg:px-8 lg:py-28">
 	<div {@attach reveal()}>
-		<span class="bg-gold-400 block h-0.5 w-10" aria-hidden="true"></span>
 		<h2 id="svc-inquire-title" class="font-display text-paper mt-5 text-4xl leading-[0.95] font-semibold uppercase sm:text-5xl">{copy.title}</h2>
 		<p class="text-paper/75 mt-5 text-lg leading-relaxed">{copy.intro}</p>
 	</div>

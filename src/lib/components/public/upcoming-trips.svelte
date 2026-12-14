@@ -48,10 +48,6 @@
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="flex flex-wrap items-end justify-between gap-6" {@attach reveal()}>
 				<div class="max-w-2xl">
-					<p class="text-gold-400 flex items-center gap-3 text-xs font-bold tracking-[0.2em] uppercase">
-						<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
-						{eyebrow ?? (count === 1 ? 'Next departure' : 'Scheduled departures')}
-					</p>
 					<h2 id="{id}-title" class="font-display mt-5 text-5xl leading-[0.95] font-semibold text-balance uppercase sm:text-6xl">{title}</h2>
 					<p class="text-paper/70 mt-5 text-lg leading-relaxed">{intro}</p>
 				</div>

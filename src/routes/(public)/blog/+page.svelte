@@ -78,7 +78,6 @@
 						{/if}
 					</div>
 					<div>
-						<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
 						<h2 class="font-display text-forest-950 mt-5 text-4xl leading-[0.95] font-semibold uppercase text-balance sm:text-5xl">
 							<a href="/blog/{featured.slug}" class="after:absolute after:inset-0 focus-visible:underline focus-visible:outline-none">{featured.title}</a>
 						</h2>

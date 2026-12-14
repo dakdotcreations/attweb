@@ -69,7 +69,7 @@
 		class={cn('relative mx-auto w-full max-w-4xl px-4 pb-14 sm:px-6 lg:px-8', post.coverImage ? 'pt-32' : 'pt-16')}
 		{@attach reveal({ selector: '[data-reveal]', stagger: 0.08, start: 'top 95%' })}
 	>
-		<nav data-reveal aria-label="Breadcrumb" class="text-paper/70 text-xs font-semibold">
+		<!-- <nav data-reveal aria-label="Breadcrumb" class="text-paper/70 text-xs font-semibold">
 			<ol class="flex flex-wrap items-center gap-2">
 				<li><a href="/" class="hover:text-gold-300">Home</a></li>
 				<li aria-hidden="true">/</li>
@@ -79,7 +79,7 @@
 					<li><a href="/blog?topic={post.service.slug}" class="hover:text-gold-300">{post.service.name}</a></li>
 				{/if}
 			</ol>
-		</nav>
+		</nav> -->
 		<h1 data-reveal class="font-display text-paper mt-6 text-4xl leading-[0.95] font-semibold uppercase text-balance sm:text-5xl">{post.title}</h1>
 		{#if post.excerpt}<p data-reveal class="text-paper/80 mt-5 max-w-2xl text-lg">{post.excerpt}</p>{/if}
 		<p data-reveal class="text-paper/70 mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold">

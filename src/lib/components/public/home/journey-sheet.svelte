@@ -20,7 +20,6 @@
 		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="flex flex-wrap items-end justify-between gap-6" {@attach reveal()}>
 				<div>
-					<span class="bg-gold-500 block h-0.5 w-10" aria-hidden="true"></span>
 					<h2 id="journeys-title" class="font-display mt-5 text-5xl leading-[0.95] font-semibold text-balance uppercase sm:text-6xl">Featured tours</h2>
 				</div>
 				<a

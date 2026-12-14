@@ -38,7 +38,7 @@
 	price={pkg.fromPrice}
 	{currency}
 	{size}
-	aspect="wide"
+	aspect="square"
 	{eager}
 	class={className}
 />
