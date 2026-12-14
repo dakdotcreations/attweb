@@ -115,15 +115,15 @@
 				<!-- {#if denomination && price?.label}<span class="text-engrave/65 block">{price.label}</span>{/if} -->
 			</p>
 			{#if denomination}
-				<p class="shrink-0 text-right leading-none flex gap-2">
-				    <div class="grid">
+				<div class="shrink-0 text-right leading-none flex gap-2">
+				    <p class="grid">
     					<span class="text-forest-700 block text-xs font-bold">FROM</span>
     					<span class="text-sm">{denomination.currency}</span>
-					</div>
+					</p>
 					<span class={cn('font-display text-forest-900 mt-1 block font-semibold tabular-nums', size === 'lg' ? 'text-4xl' : 'text-3xl')}>
 						{denomination.amount}
 					</span>
-				</p>
+				</div>
 			{/if}
 		</div>
 	{/if}
