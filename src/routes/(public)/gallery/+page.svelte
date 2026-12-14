@@ -79,7 +79,7 @@
 		</nav>
 	{/if}
 </PageHero>
-
+<div class="bg-forest-950 text-paper min-h-[70svh]">
 	{#if data.photos.length}
 		<div class="px-0.5 pb-4 sm:px-1">
 			{#each months as month (month.key)}
